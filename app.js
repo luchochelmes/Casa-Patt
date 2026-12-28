@@ -665,16 +665,16 @@ ${mobileMenuHtml()}
   <!-- ASESORÍA VIRTUAL -->
   <!-- TODO: confirmar con Patricia el texto exacto de estos 3 pasos antes de publicar -->
   <section data-sec="virtual" style="padding:var(--section-pad) clamp(20px,5vw,72px); background:var(--arena);">
-    <div data-reveal style="max-width:760px;">
+    <div data-reveal style="max-width:760px; margin-bottom:clamp(32px,4vw,44px);">
       <h2 style="margin:0 0 20px; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.1;">¿Estás lejos? <em>Igual lo hacemos.</em></h2>
-      <p style="margin:0 0 36px; max-width:56ch;">Trabajo con clientes de todo el país por videollamada, sin necesidad de que estés en Buenos Aires.</p>
-      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'repeat(3,1fr)'}; gap:clamp(24px,4vw,40px); margin-bottom:36px;">
-        <div><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">1</p><p style="margin:0; font-size:15px; line-height:1.55;">Me mandás fotos y medidas de tu espacio.</p></div>
-        <div><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">2</p><p style="margin:0; font-size:15px; line-height:1.55;">Hacemos una videollamada para que me cuentes qué necesitás.</p></div>
-        <div><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">3</p><p style="margin:0; font-size:15px; line-height:1.55;">Te mando la propuesta, con todo resuelto.</p></div>
-      </div>
-      <a href="${wa('Hola Patricia, vivo lejos y quiero una asesoría virtual.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero una asesoría virtual <span aria-hidden="true">→</span></a>
+      <p style="margin:0; max-width:56ch;">Trabajo con clientes de todo el país por videollamada, sin necesidad de que estés en Buenos Aires.</p>
     </div>
+    <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'repeat(3,1fr)'}; gap:clamp(20px,3vw,32px); margin-bottom:40px;">
+      <div style="background:#F4EFE4; border-radius:var(--radius); padding:clamp(24px,3vw,32px);"><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">1</p><p style="margin:0; font-size:15px; line-height:1.55;">Me mandás fotos y medidas de tu espacio.</p></div>
+      <div style="background:#F4EFE4; border-radius:var(--radius); padding:clamp(24px,3vw,32px);"><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">2</p><p style="margin:0; font-size:15px; line-height:1.55;">Hacemos una videollamada para que me cuentes qué necesitás.</p></div>
+      <div style="background:#F4EFE4; border-radius:var(--radius); padding:clamp(24px,3vw,32px);"><p style="margin:0 0 10px; font-family:var(--serif); font-size:28px;">3</p><p style="margin:0; font-size:15px; line-height:1.55;">Te mando la propuesta, con todo resuelto.</p></div>
+    </div>
+    <a href="${wa('Hola Patricia, vivo lejos y quiero una asesoría virtual.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero una asesoría virtual <span aria-hidden="true">→</span></a>
   </section>
 
   <!-- SOBRE MI -->
@@ -856,12 +856,12 @@ ${projectModalHtml()}`;
 
     root.querySelectorAll('[data-chip]').forEach(btn => btn.addEventListener('click', () => {
       chips[btn.getAttribute('data-chip')] = !chips[btn.getAttribute('data-chip')];
-      render();
+      updateContactoUI();
     }));
     root.querySelectorAll('[data-need]').forEach(btn => btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-need');
       need = need === v ? null : v;
-      render();
+      updateContactoUI();
     }));
 
     const logo = document.getElementById('cp-logo');
@@ -1088,6 +1088,27 @@ ${projectModalHtml()}`;
       }
     });
   }
+  function updateContactoUI() {
+    root.querySelectorAll('[data-chip]').forEach(btn => {
+      const on = !!chips[btn.getAttribute('data-chip')];
+      btn.setAttribute('aria-pressed', on);
+      btn.style.borderColor = on ? '#2F3828' : 'rgba(47,56,40,.3)';
+      btn.style.background = on ? '#2F3828' : 'transparent';
+      btn.style.color = on ? '#F4EFE4' : '#2F3828';
+    });
+    root.querySelectorAll('[data-need]').forEach(btn => {
+      const on = need === btn.getAttribute('data-need');
+      btn.setAttribute('aria-pressed', on);
+      btn.style.borderColor = on ? '#2F3828' : 'rgba(47,56,40,.3)';
+      btn.style.background = on ? '#2F3828' : 'transparent';
+      btn.style.color = on ? '#F4EFE4' : '#2F3828';
+    });
+    const preview = document.getElementById('cp-msg-preview');
+    if (preview) preview.textContent = chipsMsg();
+    const send = document.getElementById('cp-wa-send');
+    if (send) send.setAttribute('href', wa(chipsMsg()));
+  }
+
   function updateStepsLite() {
     document.querySelectorAll('[data-step]').forEach((btn, i) => { btn.style.borderTopColor = i <= step ? '#F4EFE4' : 'rgba(244,239,228,.3)'; const s = btn.querySelector('span'); if (s) s.style.opacity = i === step ? 1 : .55; });
     const stage = document.getElementById('cp-steps-stage'), count = document.getElementById('cp-steps-count');
