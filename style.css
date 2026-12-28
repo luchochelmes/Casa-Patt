@@ -32,6 +32,12 @@ img,video{max-width:100%;display:block}
 .cp-proj-overlay{opacity:0;transition:opacity .45s var(--ease)}
 .cp-proj-card:hover .cp-proj-overlay{opacity:1}
 .cp-proj-text{transform:translateY(14px);transition:transform .45s var(--ease)}
+.cp-virtual-card{border:1px solid rgba(47,56,40,.1);box-shadow:0 1px 2px rgba(47,56,40,.04);transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease)}
+.cp-virtual-num{transition:transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .cp-virtual-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -16px rgba(47,56,40,.22);border-color:rgba(47,56,40,.18)}
+  .cp-virtual-card:hover .cp-virtual-num{background:var(--ink);color:var(--crema);transform:scale(1.08)}
+}
 .cp-proj-card:hover .cp-proj-text{transform:translateY(0)}
 @media (hover:none){
   .cp-proj-overlay{opacity:1}
