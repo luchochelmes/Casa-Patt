@@ -1,0 +1,38 @@
+:root{--crema:#F4EFE4;--ink:#2F3828;--salvia:#838E6E;--arena:#E4D9C5;--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--ease-sharp:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--crema);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-color:var(--salvia);text-underline-offset:4px}
+img,video{max-width:100%;display:block}
+::selection{background:var(--salvia);color:var(--crema)}
+:focus-visible{outline:2px solid var(--salvia);outline-offset:3px}
+@keyframes cp-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes cp-dash{to{stroke-dashoffset:0}}
+.cp-marquee{animation:cp-marquee 26s linear infinite}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+}
+.cp-pin{transition:transform .3s var(--ease), background .3s}
+.cp-pin:hover{transform:scale(1.25)}
+.cp-tile:hover .cp-pin{opacity:1!important}
+.cp-chip{transition:background .3s, color .3s, border-color .3s}
+.cp-tab{transition:color .4s}
+.cp-fab{transition:transform .4s var(--ease), opacity .4s}
+[data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+[data-reveal="on"]{opacity:1;transform:none}
+.cp-svc-toggle{transition:color .35s var(--ease)}
+.cp-svc-toggle:hover{color:var(--salvia)}
+.cp-navlink{transition:color .3s var(--ease)}
+.cp-navlink:hover{color:var(--ink)!important}
+.cp-proj-card img{transition:transform .7s var(--ease)}
+.cp-proj-card:hover img{transform:scale(1.045)}
+.cp-proj-overlay{opacity:0;transition:opacity .45s var(--ease)}
+.cp-proj-card:hover .cp-proj-overlay{opacity:1}
+.cp-proj-text{transform:translateY(14px);transition:transform .45s var(--ease)}
+.cp-proj-card:hover .cp-proj-text{transform:translateY(0)}
+@media (hover:none){
+  .cp-proj-overlay{opacity:1}
+  .cp-proj-text{transform:none}
+}

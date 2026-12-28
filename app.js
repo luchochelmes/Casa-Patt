@@ -1,0 +1,947 @@
+(function () {
+  'use strict';
+
+  const WA = '5491155550123';
+  function wa(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mobile = window.innerWidth < 760;
+
+  /* ===================== DATA ===================== */
+  const SERVICIOS = ['Interiorismo', 'Art design', 'Asesoramiento presencial y virtual', 'Diseño por ambiente o integral', 'Planos 2D', 'Renders 3D', 'Dirección de obra', 'Residencial y comercial'];
+
+  const FRASE = 'Cada espacio ya tiene una historia. Mi trabajo es escucharla, medirla y convertirla en un lugar donde quieras quedarte.';
+
+  const SPACES = [
+    { num: '01', name: 'Cocinas', where: 'Casa Lucía, Palermo', img: 'images/espacios/cocinas.webp', tone: 'arena',
+      pins: [
+        { x: 62, y: 58, code: 'M-01', mat: 'Roble natural', why: 'En este espacio interior, aporta calidez visual y guía la mirada hacia la isla sin competir con la piedra del mesada.', want: 'Una carpintería a medida que acompaña la luz de la mañana.' },
+        { x: 30, y: 72, code: 'M-02', mat: 'Cal en pasta', why: 'Un revestimiento transpirable para muros interiores: suaviza la luz del mediodía y envejece sin fisurarse.', want: 'Calidez de fondo en una cocina que mira al patio.' }
+      ] },
+    { num: '02', name: 'Livings', where: 'Casa Lucía, Palermo', img: 'images/espacios/livings.webp', tone: 'salvia',
+      pins: [ { x: 45, y: 80, code: 'M-03', mat: 'Pinotea recuperada', why: 'Es la madera original de la casa de 1930: en este living interior le da memoria al piso sin perder calidez bajo los pies.', want: 'Un piso con historia, no uno nuevo.' } ] },
+    { num: '03', name: 'Dormitorios', where: 'Casa Lucía, Palermo', img: 'images/espacios/dormitorios.webp', tone: 'arena',
+      pins: [ { x: 55, y: 65, code: 'M-04', mat: 'Lino crudo', why: 'En un dormitorio interior, filtra la luz de la tarde sin oscurecer el cuarto y suma textura sin sumar color.', want: 'Un ambiente silencioso, con pocas líneas.' } ] },
+    { num: '04', name: 'Comercial', where: 'Local comercial, CABA', img: 'images/espacios/comercial.jpg', tone: 'salvia',
+      pins: [
+        { x: 24, y: 60, code: 'M-06', mat: 'Paraíso macizo', why: 'En este local interior, arma estanterías livianas que se reparan con un lijado en vez de reemplazarse.', want: 'Mobiliario que siga lindo en diez años.' },
+        { x: 70, y: 40, code: 'M-07', mat: 'Metal pintado negro', why: 'Da estructura al diseño interior del local sin pesar visualmente sobre la madera clara.', want: 'Un espacio que se sintiera abierto y ordenado.' }
+      ] }
+  ];
+  const TONE_BG = { arena: '#E4D9C5', salvia: '#838E6E', profundo: '#2F3828', crema: '#F4EFE4' };
+  const TONE_FG = { arena: '#2F3828', salvia: '#F4EFE4', profundo: '#F4EFE4', crema: '#2F3828' };
+
+  const SVC = [
+    { t: 'Diseño integral', photo: 'proyecto integral terminado', img: 'images/servicios/diseno-integral.jpg', d: 'Del plano a la última lámpara. Diseñamos y coordinamos la obra completa para que tengas una casa resuelta de punta a punta.' },
+    { t: 'Asesoramiento presencial y virtual', photo: 'videollamada de asesoría', img: 'images/servicios/asesoramiento-presencial.jpg', d: 'Una mirada experta para lo que ya tenés: paleta, mobiliario, iluminación y objetos, en persona o por videollamada.' },
+    { t: 'Planos y renders 2D y 3D', photo: 'render 3D', img: 'images/servicios/planos-y-renders.png', d: 'Planos técnicos y renders fotorrealistas para que veas el espacio terminado antes de invertir un peso en obra.' },
+    { t: 'Dirección de obra', photo: 'obra en construcción', img: 'images/servicios/direccion-de-obra.jpeg', d: 'Coordinamos gremios, proveedores y tiempos para que la obra avance sin que tengas que estar encima todos los días.' }
+  ];
+
+  const PROJECTS = [
+    { n: '01', t: 'Casa Lucía', type: 'Residencial', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros: abrimos la circulación al patio y recuperamos los pisos de pinotea.', img: 'images/proyectos/casa-lucia.jpg',
+      imgs: ['images/proyectos/casa-lucia.jpg', 'images/espacios/livings.webp', 'images/espacios/cocinas.webp', 'images/espacios/dormitorios.webp'],
+      encargo: 'Casa chorizo de 1930 con ambientes oscuros y una circulación lineal que no dialogaba con el patio. Nos pidieron abrirla hacia la luz sin perder su carácter original.',
+      resultado: 'Una casa luminosa, con el patio integrado al comedor como una habitación más y la memoria de sus pisos de pinotea recuperada.',
+      decisiones: [
+        { t: 'Por qué recuperar la pinotea', why: 'Es la madera original de la casa: tiene memoria y una calidez que una madera nueva no iguala. Se lijó y laqueó in situ en vez de reemplazarla.' },
+        { t: 'Por qué abrir al patio', why: 'La luz de la tarde entraba solo por el frente. Correr el paño vidriado del fondo trajo esa luz al comedor durante todo el día.' },
+        { t: 'Por qué mantener la circulación chorizo', why: 'Demoler los muros de carga hubiera encarecido la obra sin necesidad: se trabajó con las aberturas existentes para ganar amplitud sin perder estructura.' }
+      ] },
+    { n: '02', t: 'Depto Colegiales', type: 'Residencial', zona: 'Colegiales, CABA', m2: 68, note: 'Tiramos el muro de la cocina y armamos una isla que también es escritorio. Mismo metraje, el doble de luz.', img: 'images/proyectos/depto-colegiales.webp',
+      imgs: ['images/proyectos/depto-colegiales.webp', 'images/antes/colegiales-antes.jpeg', 'images/antes/colegiales-despues.jpg'],
+      encargo: 'Depto de 68 m² con cocina cerrada y living chico: dos ambientes resueltos pero sin diálogo entre ellos, y la necesidad de trabajar desde casa.',
+      resultado: 'Un solo ambiente integrado con una isla que también es escritorio. Mismo metraje, el doble de luz y de uso.',
+      decisiones: [
+        { t: 'Por qué una isla y no una barra', why: 'La isla permite circular por los cuatro lados y suma superficie de trabajo; la barra hubiera resuelto menos funciones en el mismo lugar.' },
+        { t: 'Por qué integrar cocina y living', why: 'El departamento se usa para vivir y trabajar desde casa: una sola habitación luminosa rinde más que dos chicas y oscuras.' }
+      ] },
+    { n: '03', t: 'PH Villa Crespo', type: 'Residencial', zona: 'Villa Crespo, CABA', m2: 95, note: 'Muebles heredados, una paleta cálida y luz en tres alturas de iluminación. Sin obra, en cuatro semanas.', img: 'images/proyectos/ph-villa-crespo.jpg',
+      imgs: ['images/proyectos/ph-villa-crespo.jpg'],
+      encargo: 'Un PH con muebles heredados y ambientes sin una paleta en común, sin presupuesto ni tiempo para hacer obra.',
+      resultado: 'Una paleta cálida y unificada, con tres alturas de iluminación resueltas en cuatro semanas, sin romper una sola pared.',
+      decisiones: [
+        { t: 'Por qué no hacer obra', why: 'Los muebles heredados tenían valor afectivo y buena calidad: el trabajo fue de curaduría y paleta, no de demolición.' },
+        { t: 'Por qué tres alturas de luz', why: 'Una sola fuente cenital aplana el ambiente. Combinar luz de piso, mesa y techo da profundidad incluso en ambientes chicos.' }
+      ] },
+    { n: '04', t: 'Local Comercial', type: 'Comercial', zona: 'CABA', m2: 70, note: 'Estanterías de paraíso macizo y estructura en metal pintado para un local que se abre a la calle.', img: 'images/proyectos/local-comercial.jpg',
+      imgs: ['images/proyectos/local-comercial.jpg', 'images/espacios/comercial.jpg', 'images/espacios/detalles.jpg'],
+      encargo: 'Un local que necesitaba abrirse a la calle y funcionar como vidriera viva, con mobiliario que resistiera alta rotación.',
+      resultado: 'Estanterías de paraíso macizo y una estructura en metal pintado que ordenan el espacio sin pesar visualmente.',
+      decisiones: [
+        { t: 'Por qué paraíso macizo', why: 'Es una madera liviana y económica que se repara con un lijado en vez de reemplazarse, ideal para un local con alta rotación de mercadería.' },
+        { t: 'Por qué metal pintado en negro', why: 'Da estructura y contraste sin competir con la madera clara ni con los productos exhibidos.' }
+      ] }
+  ];
+
+  const ARTEFACTOS = [
+    { n: '01', t: 'Jarrón Barro', mat: 'Cerámica artesanal', price: '$42.000', tone: 'arena', note: 'Pieza torneada a mano, ideal para flores secas o como objeto solo sobre una mesa de centro.' },
+    { n: '02', t: 'Espejo Latón', mat: 'Latón envejecido', price: '$68.000', tone: 'salvia', note: 'Marco circular en latón con pátina natural. Suma luz y profundidad a cualquier pared.' },
+    { n: '03', t: 'Candelabro Hierro', mat: 'Hierro forjado', price: '$29.500', tone: 'profundo', note: 'Tres brazos, forjado a mano. Queda bien solo o combinado en pares sobre una mesa larga.' },
+    { n: '04', t: 'Bandeja Paraíso', mat: 'Madera de paraíso', price: '$24.000', tone: 'arena', note: 'Tabla maciza con asas talladas, para servir o como centro de mesa decorativo.' }
+  ];
+
+  const BA = [
+    { label: 'Casa Lucía', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros, convertida en una casa luminosa con el patio integrado al comedor.', before: 'images/antes/casa-lucia-antes.jpg', after: 'images/antes/casa-lucia-despues.jpg' },
+    { label: 'Depto Colegiales', zona: 'Colegiales, CABA', m2: 68, note: 'Cocina cerrada y living chico, transformados en un ambiente integrado con isla que también es escritorio.', before: 'images/antes/colegiales-antes.jpeg', after: 'images/antes/colegiales-despues.jpg' }
+  ];
+
+  const STEPS = [
+    { stage: 'Croquis', title: 'Escucha y observa', badge: true, text: 'Voy al lugar. Mido, miro la luz a distintas horas y escucho cómo vivís o trabajás.' },
+    { stage: 'Plano 2D', title: 'Diseña y proyecta', badge: false, text: 'Planos 2D y renders 3D para que veas el espacio antes de que exista.' },
+    { stage: 'Cronograma', title: 'Planifica y coordina', badge: false, text: 'Presupuesto, plazos y proveedores reales: materiales que existen y se consiguen.' },
+    { stage: 'Entrega', title: 'Dirige y ejecuta', badge: false, text: 'Dirección de obra hasta el último detalle, y la entrega de tu espacio.' }
+  ];
+
+  const FAB_LABEL = { hero: 'Contame tu espacio', servicios: 'Quiero saber más', espacios: 'Me gusta este estilo', artefactos: 'Me interesa un artefacto', proyectos: 'Quiero algo así', antes: 'Quiero transformar el mío', metodo: '¿Cómo empezamos?', sobre: 'Hablemos' };
+  const FAB_MSG = { servicios: 'Hola Patricia, vi los servicios de tu web y quiero saber más.', espacios: 'Hola Patricia, vi los espacios de tu web y me gusta ese estilo para mi casa.', artefactos: 'Hola Patricia, vi los artefactos de tu web y me interesa uno.', proyectos: 'Hola Patricia, vi tus proyectos y quiero algo así para mi espacio.', antes: 'Hola Patricia, vi tus antes y después y quiero transformar mi espacio.', metodo: 'Hola Patricia, quiero saber cómo empezamos un proyecto.', sobre: 'Hola Patricia, vi tu web y quiero contarte sobre mi espacio.' };
+
+  const NAV = [
+    { sec: 'servicios', label: 'Servicios' },
+    { sec: 'espacios', label: 'Espacios' },
+    { sec: 'artefactos', label: 'Artefactos' },
+    { sec: 'proyectos', label: 'Proyectos' },
+    { sec: 'sobre', label: 'Sobre mí' },
+    { sec: 'cierre', label: 'Contacto' }
+  ];
+
+  function navKey(sec) { return sec && sec.indexOf('proyecto-') === 0 ? 'proyectos' : sec; }
+  function fabLabelFor(sec) {
+    if (sec && sec.indexOf('proyecto-') === 0) return 'Quiero un proyecto así';
+    return FAB_LABEL[sec] || 'Hablemos';
+  }
+  function fabMsgFor(sec) {
+    if (sec && sec.indexOf('proyecto-') === 0) {
+      const p = PROJECTS[+sec.split('-')[1]];
+      if (p) return `Hola Patricia, vi el proyecto ${p.t} y quiero algo así para mi espacio.`;
+    }
+    return FAB_MSG[sec] || 'Hola Patricia, vi tu web y quiero contarte sobre mi espacio.';
+  }
+
+  /* ===================== STATE ===================== */
+  let activeTile = null, activePin = null;
+  let svcHome = 0;
+  let baActive = 0, baPos = 50, baDragging = false, baRaf = null;
+  let step = 0;
+  let chips = { Casa: false, Depto: true, Local: false, Oficina: false };
+  let activeSection = 'hero';
+  let openProject = null;
+  let projectImg = 0;
+  let projectScrollTop = 0;
+  let openScreen = null;
+  let savedScrollY = 0;
+  let screenScrollTop = 0;
+  function openFullScreen(sec) {
+    savedScrollY = window.scrollY;
+    screenScrollTop = 0;
+    openScreen = sec;
+    render();
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ===================== BUILD ===================== */
+  function pinsHtml(tile, ti) {
+    return tile.pins.map((p, pi) => {
+      const open = activeTile === ti && activePin === pi;
+      return `<button class="cp-pin" data-tile="${ti}" data-pin="${pi}" aria-label="Material: ${esc(p.mat)}" style="position:absolute; left:${p.x}%; top:${p.y}%; width:22px; height:22px; border-radius:50%; background:${open ? '#2F3828' : '#838E6E'}; border:2px solid #F4EFE4; opacity:${mobile ? 1 : 0}; transform:translate(-50%,-50%); box-shadow:0 2px 8px rgba(0,0,0,.25);"></button>`;
+    }).join('');
+  }
+  function fichaHtml(tile, ti) {
+    if (activeTile !== ti || activePin === null) return '';
+    const p = tile.pins[activePin];
+    const inner = `
+      <p style="margin:0 0 8px; font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; opacity:.5;">Así pensamos cada material</p>
+      <h4 style="margin:0 0 10px; font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.1;">${esc(p.mat)}</h4>
+      <p style="margin:0; font-size:13px; line-height:1.55;">${esc(p.why)} ${esc(p.want)}</p>
+      <div style="margin-top:14px; font-family:var(--serif); font-size:15px; font-weight:400; opacity:.4;">CP</div>
+      ${mobile ? '<button data-close-ficha style="position:absolute; right:18px; top:16px; font-size:18px; line-height:1;">×</button>' : ''}`;
+    if (mobile) {
+      return `<div id="cp-sheet" style="position:fixed; left:0; right:0; bottom:0; z-index:90; background:#F4EFE4; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; box-shadow:0 -8px 30px rgba(0,0,0,.18);">${inner}</div>`;
+    }
+    const hRight = p.x > 50, vBottom = p.y > 50;
+    const pos = `${hRight ? `right:${100 - p.x}%;` : `left:${p.x}%;`} ${vBottom ? `bottom:${100 - p.y}%;` : `top:${p.y}%;`}`;
+    const tx = hRight ? '-14px' : '14px', ty = vBottom ? '-14px' : '14px';
+    const transform = `translate(${tx}, ${ty})`;
+    return `<div class="cp-ficha" style="position:absolute; ${pos} z-index:5; width:220px; background:#F4EFE4; padding:18px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.22); transform:${transform}; pointer-events:none;">${inner}</div>`;
+  }
+  function tileHtml(tile, ti) {
+    return `
+    <div class="cp-tile" data-tile-box="${ti}" style="position:relative; aspect-ratio:1/1; border-radius:16px; overflow:hidden; background:${TONE_BG[tile.tone]}; border:1px solid rgba(47,56,40,.1);">
+      <img src="${tile.img}" alt="${esc(tile.name)}, ${esc(tile.where)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:filter .4s;">
+      <span style="position:absolute; left:14px; top:14px; padding:6px 12px; border-radius:999px; background:rgba(244,239,228,.88); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;">${tile.num} ${esc(tile.name)}</span>
+      <span style="position:absolute; right:14px; bottom:14px; padding:6px 12px; border-radius:999px; background:rgba(47,56,40,.55); color:#F4EFE4; font-size:11px; font-weight:500; letter-spacing:.1em;">${esc(tile.where)}</span>
+      ${pinsHtml(tile, ti)}
+      ${fichaHtml(tile, ti)}
+    </div>`;
+  }
+
+  function servicesImgsHtml() {
+    return SVC.map((v, i) => `<img src="${v.img}" alt="Foto de ${esc(v.photo)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:${svcHome === i ? 1 : 0}; transform:scale(${svcHome === i ? 1 : 1.06}); transition:opacity .9s var(--ease), transform 1.4s var(--ease);">`).join('');
+  }
+  function servicesListHtml() {
+    return SVC.map((v, i) => `
+      <div class="cp-svc-row" style="border-top:1px solid rgba(47,56,40,.16);">
+        <h3 style="margin:0;">
+          <button class="cp-svc-toggle" data-i="${i}" aria-expanded="${svcHome === i ? 'true' : 'false'}" style="width:100%; display:flex; align-items:center; gap:24px; padding:22px 0; text-align:left;">
+            <span style="font-size:11px; font-weight:500; letter-spacing:.2em; color:rgba(47,56,40,.45);">0${i + 1}</span>
+            <span style="flex:1; font-family:var(--serif); font-weight:400; font-size:clamp(22px,2.4vw,32px); line-height:1.15;">${esc(v.t)}</span>
+            <span aria-hidden="true" class="cp-svc-plus" style="flex-shrink:0; font-size:20px; font-weight:300; line-height:1; transform:rotate(${svcHome === i ? '45deg' : '0deg'}); transition:transform .6s var(--ease);">+</span>
+          </button>
+        </h3>
+        <div class="cp-svc-panel" style="display:grid; grid-template-rows:${svcHome === i ? '1fr' : '0fr'}; transition:grid-template-rows .7s var(--ease);">
+          <div style="overflow:hidden;"><p style="margin:0 0 24px; padding-left:35px; max-width:48ch; font-size:15px; line-height:1.6; color:rgba(47,56,40,.82);">${esc(v.d)}</p></div>
+        </div>
+      </div>`).join('');
+  }
+
+  function featuredHtml() {
+    return PROJECTS.map((p, i) => `
+      <button data-project-card="${i}" style="width:clamp(250px,26vw,380px); text-align:left; scroll-snap-align:start; flex-shrink:0; cursor:pointer;">
+        <div style="position:relative; aspect-ratio:4/5; max-height:56vh; border-radius:16px; overflow:hidden; background:${TONE_BG.arena};">
+          <img src="${p.img}" alt="${esc(p.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:20px;">
+          <span style="font-family:var(--serif); font-size:clamp(28px,2.6vw,38px); line-height:1;">${esc(p.t)}</span>
+          <span style="font-size:12px; letter-spacing:.2em; text-transform:uppercase;">${esc(p.type)}</span>
+        </div>
+        <p style="margin:8px 0 0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">${esc(p.zona)} · ${p.m2} m²</p>
+      </button>`).join('') + `
+      <button data-view-all-projects style="width:clamp(250px,26vw,380px); text-align:left; scroll-snap-align:start; flex-shrink:0; cursor:pointer;">
+        <div style="position:relative; aspect-ratio:4/5; max-height:56vh; border-radius:16px; overflow:hidden; border:1px solid rgba(244,239,228,.4); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:var(--serif); font-size:clamp(22px,2.2vw,30px); line-height:1.2; max-width:14ch; text-align:center; padding:0 16px;">Ver todos <em>mis proyectos</em></span>
+        </div>
+        <div style="display:flex; justify-content:flex-end; align-items:baseline; gap:12px; margin-top:20px;">
+          <span style="font-size:12px; letter-spacing:.2em; text-transform:uppercase;">Ver todos →</span>
+        </div>
+      </button>`;
+  }
+
+  function projectModalHtml() {
+    if (openProject === null) return '';
+    const p = PROJECTS[openProject];
+    const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
+    const activeImg = imgs[Math.min(projectImg, imgs.length - 1)];
+    const META = [
+      ['Zona', esc(p.zona)],
+      ['Superficie', p.m2 + ' m²'],
+      ['Tipo', esc(p.type)],
+      ['Estado', 'Terminado']
+    ];
+    return `
+  <div id="cp-project-screen" style="position:fixed; inset:0; z-index:95; background:var(--arena); color:#2F3828; overflow-y:auto;">
+    <div style="position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px clamp(20px,5vw,72px); background:rgba(228,217,197,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(47,56,40,.12);">
+      <button data-close-project style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;"><span aria-hidden="true">←</span> Volver</button>
+      <span style="font-family:var(--serif); font-size:18px;">Casa <em>Patt</em></span>
+    </div>
+
+    <div style="position:relative; width:100%; aspect-ratio:${mobile ? '4/5' : '21/9'}; max-height:78vh;">
+      <img src="${activeImg}" alt="${esc(p.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(47,56,40,.72) 0%, rgba(47,56,40,.1) 45%, rgba(47,56,40,0) 70%);"></div>
+      <div style="position:absolute; left:0; right:0; bottom:0; padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px); color:#F4EFE4;">
+        <p style="margin:0 0 14px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.85;">Proyecto ${p.n} · ${esc(p.type)}</p>
+        <h1 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(40px,7.5vw,108px); line-height:.95; letter-spacing:-.02em;">${esc(p.t)}</h1>
+      </div>
+    </div>
+
+    ${imgs.length > 1 ? `
+    <div style="display:flex; gap:10px; padding:16px clamp(20px,5vw,72px); overflow-x:auto; border-bottom:1px solid rgba(47,56,40,.12);">
+      ${imgs.map((src, idx) => `<button data-project-img="${idx}" style="flex-shrink:0; width:96px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; cursor:pointer; opacity:${idx === projectImg ? 1 : .55}; outline:${idx === projectImg ? '2px solid #2F3828' : 'none'}; outline-offset:2px;"><img src="${src}" alt="" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></button>`).join('')}
+    </div>` : ''}
+
+    <div style="max-width:1040px; margin:0 auto; padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
+      <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(4,1fr)'}; gap:24px; padding-bottom:clamp(40px,6vw,64px); margin-bottom:clamp(40px,6vw,64px); border-bottom:1px solid rgba(47,56,40,.14);">
+        ${META.map(([k, v]) => `<div><p style="margin:0 0 8px; font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; opacity:.5;">${k}</p><p style="margin:0; font-family:var(--serif); font-size:20px;">${v}</p></div>`).join('')}
+      </div>
+
+      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(48px,7vw,80px);">
+        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">01 — El encargo</p>
+        <p style="margin:0; max-width:62ch; font-size:clamp(19px,2vw,24px); font-family:var(--serif); line-height:1.5;">${esc(p.encargo || p.note)}</p>
+      </div>
+
+      ${p.decisiones && p.decisiones.length ? `
+      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(48px,7vw,80px);">
+        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">02 — La propuesta</p>
+        <div style="display:flex; flex-direction:column; gap:28px;">
+          ${p.decisiones.map(d => `
+          <div>
+            <h3 style="margin:0 0 8px; font-family:var(--serif); font-weight:400; font-size:clamp(20px,2.2vw,26px);">${esc(d.t)}</h3>
+            <p style="margin:0; max-width:60ch; font-size:16px; line-height:1.65; opacity:.85;">${esc(d.why)}</p>
+          </div>`).join('')}
+        </div>
+      </div>` : ''}
+
+      ${p.resultado ? `
+      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(56px,8vw,96px);">
+        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">03 — Resultado</p>
+        <p style="margin:0; max-width:62ch; font-size:clamp(19px,2vw,24px); font-family:var(--serif); line-height:1.5;">${esc(p.resultado)}</p>
+      </div>` : ''}
+
+      <a href="${wa('Hola Patricia, vi el proyecto ' + p.t + ' y quiero algo así para mi espacio.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero un proyecto así <span aria-hidden="true">→</span></a>
+    </div>
+  </div>`;
+  }
+
+  function proyectosScreenHtml() {
+    if (openScreen !== 'proyectos') return '';
+    return `
+  <div id="cp-screen-proyectos" style="position:fixed; inset:0; z-index:92; background:var(--salvia); color:#F4EFE4; overflow-y:auto;">
+    <div style="position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:20px; padding:16px clamp(20px,5vw,72px); background:var(--salvia); border-bottom:1px solid rgba(244,239,228,.2);">
+      <button data-close-screen aria-label="Cerrar" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;"><span aria-hidden="true">←</span> Volver</button>
+      <span style="font-family:var(--serif); font-size:18px;">Casa <em>Patt</em></span>
+    </div>
+    <div style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
+      <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.8;">04 — Proyectos</p>
+      <h2 style="margin:0 0 48px; font-family:var(--serif); font-weight:400; font-size:clamp(44px,7vw,100px); line-height:.95; letter-spacing:-.02em;">Todos los <em>proyectos</em></h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(24px,3vw,40px);">
+        ${(() => {
+          const rowHeight = 'clamp(280px,34vw,460px)';
+          const rows = [];
+          for (let i = 0; i < PROJECTS.length; i += 2) rows.push(PROJECTS.slice(i, i + 2));
+          return rows.map((row, ri) => {
+            const wide = ri % 2 === 0 ? 0 : 1;
+            return `
+        <div style="display:flex; flex-direction:${mobile ? 'column' : 'row'}; gap:clamp(24px,3vw,40px);">
+          ${row.map((p, ci) => {
+            const i = ri * 2 + ci;
+            const grow = row.length === 1 ? 1 : (ci === wide ? 1.6 : 1);
+            return `
+          <button class="cp-proj-card" data-project-card="${i}" style="display:block; text-align:left; cursor:pointer; flex:${grow} 1 0; min-width:0;">
+            <div style="position:relative; width:100%; height:${mobile ? 'clamp(260px,70vw,420px)' : rowHeight}; border-radius:16px; overflow:hidden; background:${TONE_BG.arena};">
+              <img src="${p.img}" alt="${esc(p.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+              <div class="cp-proj-overlay" style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(47,56,40,.85) 0%, rgba(47,56,40,.15) 55%, rgba(47,56,40,0) 80%); display:flex; align-items:flex-end; padding:clamp(18px,2.4vw,28px);">
+                <div class="cp-proj-text">
+                  <p style="margin:0 0 6px; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#F4EFE4; opacity:.85;">${esc(p.zona)} · ${p.m2} m² · ${esc(p.type)}</p>
+                  <span style="font-family:var(--serif); font-size:clamp(24px,2.4vw,34px); line-height:1.05; color:#F4EFE4;">${esc(p.t)}</span>
+                </div>
+              </div>
+            </div>
+          </button>`;
+          }).join('')}
+        </div>`;
+          }).join('');
+        })()}
+      </div>
+    </div>
+  </div>`;
+  }
+
+  function serviciosScreenHtml() {
+    if (openScreen !== 'servicios') return '';
+    return `
+  <div id="cp-screen-servicios" style="position:fixed; inset:0; z-index:92; background:var(--arena); color:#2F3828; overflow-y:auto;">
+    <div style="position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:20px; padding:16px clamp(20px,5vw,72px); background:var(--arena); border-bottom:1px solid rgba(47,56,40,.12);">
+      <button data-close-screen aria-label="Cerrar" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;"><span aria-hidden="true">←</span> Volver</button>
+      <span style="font-family:var(--serif); font-size:18px;">Casa <em>Patt</em></span>
+    </div>
+    <div style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
+      <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">01 — Servicios</p>
+      <h2 style="margin:0 0 56px; font-family:var(--serif); font-weight:400; font-size:clamp(44px,7vw,100px); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(56px,7vw,96px);">
+        ${SVC.map((s, i) => `
+        <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'minmax(280px,420px) 1fr'}; gap:clamp(28px,4vw,56px); align-items:center; ${i % 2 === 1 && !mobile ? 'direction:rtl;' : ''}">
+          <div style="${i % 2 === 1 && !mobile ? 'direction:ltr;' : ''} position:relative; width:100%; aspect-ratio:4/3; border-radius:18px; overflow:hidden;">
+            <img src="${s.img}" alt="${esc(s.photo)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div style="${i % 2 === 1 && !mobile ? 'direction:ltr;' : ''}">
+            <span style="display:block; margin-bottom:12px; font-size:11px; font-weight:500; letter-spacing:.2em; color:rgba(47,56,40,.45);">0${i + 1}</span>
+            <h3 style="margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,40px); line-height:1.1;">${esc(s.t)}</h3>
+            <p style="margin:0 0 24px; max-width:48ch; font-size:16px; line-height:1.65; opacity:.85;">${esc(s.d)}</p>
+            <a href="${wa('Hola Patricia, vi el servicio de ' + s.t + ' y quiero saber más.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero saber más <span aria-hidden="true">→</span></a>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+  }
+
+  function artefactoIconHtml(i) {
+    const icons = [
+      '<path d="M50 20 C 38 20, 34 32, 38 44 C 40 50, 40 58, 36 66 L 64 66 C 60 58, 60 50, 62 44 C 66 32, 62 20, 50 20 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+      '<circle cx="50" cy="44" r="26" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="44" r="20" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>',
+      '<line x1="50" y1="20" x2="50" y2="70" stroke="currentColor" stroke-width="1.6"/><line x1="26" y1="30" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><line x1="74" y1="30" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><circle cx="26" cy="27" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="74" cy="27" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+      '<rect x="20" y="40" width="60" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="20" y1="40" x2="30" y2="26" stroke="currentColor" stroke-width="1.6"/><line x1="80" y1="40" x2="70" y2="26" stroke="currentColor" stroke-width="1.6"/>',
+      '<rect x="24" y="28" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M34 28 Q 50 40, 66 28" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>',
+      '<path d="M32 70 L32 46 C 32 32, 68 32, 68 46 L68 70" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="50" y1="46" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><rect x="42" y="12" width="16" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+    ];
+    return `<svg viewBox="0 0 100 86" width="40%" style="color:inherit; opacity:.7;">${icons[i % icons.length]}</svg>`;
+  }
+  function artefactosHtml() {
+    return ARTEFACTOS.map((a, i) => `
+      <div style="display:flex; flex-direction:column;">
+        <div style="position:relative; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:${TONE_BG[a.tone]}; color:${TONE_FG[a.tone]}; display:flex; align-items:center; justify-content:center;">
+          ${artefactoIconHtml(i)}
+          <span style="position:absolute; left:10px; top:10px; padding:4px 9px; border-radius:999px; background:rgba(244,239,228,.88); color:#2F3828; font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;">${a.n}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:12px;">
+          <span style="font-family:var(--serif); font-size:clamp(16px,1.5vw,19px); line-height:1;">${esc(a.t)}</span>
+          <span style="font-family:var(--serif); font-size:14px;">${esc(a.price)}</span>
+        </div>
+        <p style="margin:4px 0 0; font-size:10px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.6;">${esc(a.mat)}</p>
+        <p style="margin:8px 0 12px; font-size:12px; line-height:1.5; opacity:.82;">${esc(a.note)}</p>
+        <a href="${wa('Hola Patricia, me interesa el artefacto ' + a.t + ' (' + a.price + ').')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; width:fit-content; padding:8px 14px; border-radius:999px; border:1px solid rgba(47,56,40,.3); font-size:11px; font-weight:500;">Me interesa <span aria-hidden="true">→</span></a>
+      </div>`).join('');
+  }
+
+  function stepsPanelHtml() {
+    return STEPS.map((s, i) => `
+      <div style="position:absolute; inset:0; opacity:${step === i ? 1 : 0}; transition:opacity .6s var(--ease); pointer-events:none;">
+        ${s.badge ? '<span style="display:inline-block; margin-bottom:16px; padding:6px 14px; border-radius:999px; border:1px solid rgba(244,239,228,.4); font-size:11px; letter-spacing:.14em; text-transform:uppercase;">Trabajo en el lugar</span><br>' : ''}
+        <h3 style="margin:0 0 14px; font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,40px); line-height:1.1;">${esc(s.title)}</h3>
+        <p style="margin:0; max-width:40ch; font-size:16px; line-height:1.6; opacity:.9;">${esc(s.text)}</p>
+      </div>`).join('');
+  }
+  function stepsBarHtml() {
+    return STEPS.map((s, i) => `
+      <button data-step="${i}" style="flex:1; text-align:left; padding-top:12px; border-top:2px solid ${i <= step ? '#F4EFE4' : 'rgba(244,239,228,.3)'}; transition:border-color .5s;">
+        <span style="display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:${i === step ? 1 : .55};">0${i + 1}</span>
+      </button>`).join('');
+  }
+  function stepsArtHtml() {
+    return STEPS.map((s, i) => `
+      <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:${step === i ? 1 : 0}; transition:opacity .6s var(--ease);">
+        ${stepArt(i)}
+      </div>`).join('');
+  }
+  function stepArt(i) {
+    if (i === 0) return `<svg viewBox="0 0 300 220" width="78%" style="overflow:visible;">
+      <path d="M12 22 L288 18 L286 198 L10 202 Z" fill="none" stroke="#F4EFE4" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>
+      <path d="M150 20 C 164 6, 186 6, 198 20" fill="none" stroke="#F4EFE4" stroke-width="1.3" opacity=".7"/>
+      <path d="M118 58 C 150 46, 182 50, 206 92" fill="none" stroke="#F4EFE4" stroke-width="1.3" opacity=".7" marker-end="url(#arrow0)"/>
+      <circle cx="218" cy="110" r="26" fill="none" stroke="#F4EFE4" stroke-width="1.4" opacity=".85"/>
+      <rect x="40" y="140" width="92" height="38" rx="3" fill="none" stroke="#F4EFE4" stroke-width="1.4" opacity=".85" transform="rotate(-1.5 86 159)"/>
+      <text x="100" y="52" fill="#F4EFE4" font-family="Newsreader" font-style="italic" font-size="16">¿abrir acá?</text>
+      <text x="38" y="136" fill="#F4EFE4" font-family="Newsreader" font-style="italic" font-size="16">luz de tarde</text>
+      <defs><marker id="arrow0" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#F4EFE4" opacity=".7"/></marker></defs>
+    </svg>`;
+    if (i === 1) return `<svg viewBox="0 0 300 220" width="78%" style="overflow:visible;">
+      <rect x="30" y="34" width="210" height="150" fill="none" stroke="#F4EFE4" stroke-width="1.6"/>
+      <path d="M210 184 A 30 30 0 0 0 240 154" fill="none" stroke="#F4EFE4" stroke-width="1" opacity=".55"/>
+      <line x1="210" y1="184" x2="210" y2="154" stroke="#F4EFE4" stroke-width="1" opacity=".55"/>
+      <line x1="210" y1="154" x2="240" y2="154" stroke="#F4EFE4" stroke-width="1" opacity=".3"/>
+      <circle cx="172" cy="100" r="18" fill="none" stroke="#F4EFE4" stroke-width="1.3" opacity=".8"/>
+      <rect x="48" y="128" width="54" height="24" fill="none" stroke="#F4EFE4" stroke-width="1.3" opacity=".8"/>
+      <text x="42" y="58" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="12" letter-spacing="1">LIVING · 22,6 M²</text>
+      <line x1="30" y1="14" x2="240" y2="14" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <line x1="30" y1="10" x2="30" y2="18" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <line x1="240" y1="10" x2="240" y2="18" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <text x="118" y="10" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="11">5,80 M</text>
+      <line x1="262" y1="34" x2="262" y2="184" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <line x1="258" y1="34" x2="266" y2="34" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <line x1="258" y1="184" x2="266" y2="184" stroke="#F4EFE4" stroke-width="1" opacity=".7"/>
+      <text x="272" y="112" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="11" transform="rotate(90 272 112)">3,90 M</text>
+    </svg>`;
+    if (i === 2) { const rows = ['RELEVAMIENTO','DEMOLICIÓN','INSTALACIONES','CARPINTERÍA','PINTURA','EQUIPAMIENTO']; const bars = [[0,2],[1,3],[2,5],[3,7],[6,8],[7,8]]; const weeks = ['S1','S2','S3','S4','S5','S6','S7','S8'];
+      return `<svg viewBox="0 0 320 260" width="84%" style="overflow:visible;">
+        ${weeks.map((w,wi)=>`<text x="${150+wi*20+10}" y="8" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="9" letter-spacing=".5" text-anchor="middle" opacity=".6">${w}</text>`).join('')}
+        <line x1="0" y1="18" x2="310" y2="18" stroke="#F4EFE4" stroke-width="1" opacity=".3"/>
+        ${rows.map((r,ri)=>`<text x="0" y="${46+ri*32}" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="10" font-weight="500" letter-spacing=".5">${r}</text><rect x="150" y="${36+ri*32}" width="${(bars[ri][1]-bars[ri][0])*20}" height="14" rx="3" fill="${ri%2?'#838E6E':'#F4EFE4'}" opacity="${ri%2?1:.85}" transform="translate(${bars[ri][0]*20},0)"/><line x1="0" y1="${56+ri*32}" x2="310" y2="${56+ri*32}" stroke="#F4EFE4" stroke-width="1" opacity=".12"/>`).join('')}
+      </svg>`; }
+    return `<img src="images/espacios/livings.webp" alt="Ambiente terminado" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">`;
+  }
+
+  function chipsMsg() {
+    const map = { Casa: 'una casa', Depto: 'un depto', Local: 'un local', Oficina: 'una oficina' };
+    const selected = Object.keys(chips).filter(k => chips[k]).map(k => map[k]);
+    if (!selected.length) return 'Hola Patricia, vi tu web y me gustaría contarte sobre mi espacio.';
+    let lista;
+    if (selected.length === 1) lista = selected[0];
+    else lista = selected.slice(0, -1).join(', ') + ' y ' + selected[selected.length - 1];
+    return `Hola Patricia, vi tu web. Tengo ${lista} y me gustaría contarte sobre mi espacio.`;
+  }
+
+  function page() {
+    return `
+<header id="cp-header" style="position:fixed; top:0; left:0; right:0; z-index:85; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px clamp(20px,5vw,72px); background:rgba(244,239,228,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(47,56,40,.1);">
+  <button id="cp-logo" aria-label="Casa Patt, volver arriba" style="font-family:var(--serif); font-size:20px; letter-spacing:-.01em; color:#2F3828; flex-shrink:0;">Casa <em>Patt</em></button>
+  ${mobile ? '' : `<nav style="display:flex; align-items:center; gap:clamp(16px,2.4vw,32px); overflow-x:auto;">
+    ${NAV.map(n => `<button class="cp-navlink" data-nav="${n.sec}" style="flex-shrink:0; font-size:13px; font-weight:${navKey(activeSection) === n.sec ? '600' : '500'}; letter-spacing:.02em; color:${navKey(activeSection) === n.sec ? '#2F3828' : 'rgba(47,56,40,.55)'};">${esc(n.label)}</button>`).join('')}
+  </nav>`}
+</header>
+<div id="cp-transition" aria-hidden="true" style="position:fixed; inset:0; z-index:999; background:#838E6E; display:flex; align-items:center; justify-content:center; transform:scaleY(0); transform-origin:bottom; pointer-events:none; transition:transform .55s var(--ease-sharp);">
+  <span style="font-family:var(--serif); font-weight:400; font-size:clamp(32px,6vw,64px); color:#F4EFE4; letter-spacing:-.01em;">Casa <em style="font-style:italic;">Patt</em></span>
+</div>
+<main style="position:relative;">
+
+  <!-- FAB -->
+  <a href="${wa(fabMsgFor(activeSection))}" target="_blank" rel="noopener" class="cp-fab" id="cp-fab" style="position:fixed; right:20px; bottom:20px; z-index:80; display:flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500; box-shadow:0 8px 24px rgba(0,0,0,.25); opacity:${(activeSection === 'hero' || activeSection === 'cierre') ? 0 : 1}; transform:${(activeSection === 'hero' || activeSection === 'cierre') ? 'translateY(20px)' : 'translateY(0)'}; pointer-events:${(activeSection === 'hero' || activeSection === 'cierre') ? 'none' : 'auto'};">
+    <span style="width:8px; height:8px; border-radius:50%; background:#838E6E;"></span>
+    <span id="cp-fab-label">${esc(fabLabelFor(activeSection))}</span>
+  </a>
+
+  <!-- 01 HERO -->
+  <section data-sec="hero" style="position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(86px,11vw,110px) clamp(20px,5vw,72px) clamp(40px,6vw,64px); overflow:hidden;">
+    <div style="position:relative; z-index:2; display:flex; justify-content:space-between; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">
+      <span>Interiorismo · Art design</span>
+      <span>Buenos Aires — Todo el país</span>
+    </div>
+    <div id="cp-hero-vid" style="position:absolute; left:50%; top:50%; width:min(86vw,760px); aspect-ratio:0.5526; transform:translate(-50%,-50%); border-radius:8px; overflow:hidden; transition:width 1.1s var(--ease-sharp), height 1.1s var(--ease-sharp), border-radius 1.1s var(--ease-sharp); z-index:1;">
+      <video autoplay muted loop playsinline preload="auto" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"><source src="videos/hero.mp4" type="video/mp4"></video>
+      <div style="position:absolute; inset:0; background:rgba(47,56,40,.38);"></div>
+    </div>
+    <div style="position:relative; z-index:2; display:flex; flex-direction:column; gap:28px;">
+      <div id="cp-hero-txt" style="opacity:0; transform:translateY(24px); transition:opacity 1s var(--ease) .2s, transform 1s var(--ease) .2s; display:flex; flex-direction:column; gap:20px; color:#F4EFE4; text-shadow:0 2px 20px rgba(0,0,0,.3);">
+        <h1 style="margin:0; font-family:var(--serif); font-weight:300; font-size:clamp(34px,6vw,76px); line-height:1.08;">Diseñamos espacios con identidad, <em style="font-style:italic;">a medida de quienes lo habitan.</em></h1>
+        <a href="${wa('Hola Patricia, vi tu web y quiero contarte sobre mi espacio.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; width:fit-content; padding:14px 26px; border-radius:999px; background:#F4EFE4; color:#2F3828; font-size:14px; font-weight:500;"><span style="width:8px; height:8px; border-radius:50%; background:#838E6E;"></span>Contame tu espacio</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px; color:#F4EFE4; mix-blend-mode:difference;">
+        <span style="flex:1; height:1px; background:currentColor; opacity:.4;"></span>
+        <span style="font-size:11px; letter-spacing:.2em; text-transform:uppercase;">Esc. 1:1</span>
+        <span style="flex:1; height:1px; background:currentColor; opacity:.4;"></span>
+      </div>
+      <h2 style="margin:0; font-family:var(--serif); font-weight:300; font-size:clamp(48px,12vw,220px); line-height:.9; letter-spacing:-.01em; text-align:center; mix-blend-mode:difference; color:#F4EFE4;">CASA PATT</h2>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="overflow:hidden; border-top:1px solid var(--arena); border-bottom:1px solid var(--arena); padding:20px 0; margin:clamp(32px,5vw,56px) 0;">
+    <div class="cp-marquee" style="display:flex; width:max-content; font-family:var(--serif); font-size:clamp(28px,4vw,46px);">
+      ${[0,1].map(() => `<span style="display:flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap;">${SERVICIOS.map(s => `<span style="display:flex; align-items:center; gap:28px;">${esc(s)}<span style="width:6px; height:6px; border-radius:50%; border:1.5px solid #838E6E;"></span></span>`).join('')}</span>`).join('')}
+    </div>
+  </div>
+
+  <!-- 01 SERVICIOS -->
+  <section data-sec="servicios" style="padding:clamp(48px,6vw,80px) clamp(20px,5vw,72px);">
+    <div style="margin-bottom:clamp(40px,5vw,64px);">
+      <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">01 — Servicios</p>
+      <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(44px,6.5vw,96px); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
+    </div>
+    <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'minmax(0,1fr) minmax(280px,380px)'}; gap:clamp(40px,6vw,96px); align-items:start;">
+      ${mobile ? `<div id="cp-svc-imgs" style="position:relative; width:100%; aspect-ratio:4/5; max-height:50vh; border-radius:24px; overflow:hidden; order:-1; margin-bottom:8px;">${servicesImgsHtml()}</div>` : ''}
+      <div>
+        ${servicesListHtml()}
+      </div>
+      ${mobile ? '' : `<div id="cp-svc-imgs" style="position:sticky; top:clamp(96px,12vh,160px); width:100%; aspect-ratio:3/4; max-height:480px; border-radius:24px; overflow:hidden;">${servicesImgsHtml()}</div>`}
+    </div>
+  </section>
+
+  <!-- 02 ESPACIOS -->
+  <section data-sec="espacios" style="padding:0 clamp(20px,5vw,72px) clamp(64px,8vw,100px);">
+    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:40px;">
+      <div>
+        <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">02 — Espacios</p>
+        <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5vw,64px); line-height:1.05;">Diseños <em>funcionales.</em></h2>
+      </div>
+      <p style="margin:0; max-width:34ch; font-size:14px; opacity:.75;">${mobile ? 'Tocá los puntos sobre cada foto.' : 'Pasá el cursor por cada espacio y elegí un punto.'} Las fichas son textos de ejemplo, provisorios.</p>
+    </div>
+    <div id="cp-tiles" style="display:grid; grid-template-columns:${mobile ? '1fr' : 'repeat(2,1fr)'}; gap:28px;">
+      ${SPACES.map((t, i) => tileHtml(t, i)).join('')}
+    </div>
+  </section>
+
+  <!-- 03 ARTEFACTOS -->
+  <section data-sec="artefactos" style="padding:clamp(64px,8vw,100px) clamp(20px,5vw,72px);">
+    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:40px;">
+      <div>
+        <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">03 — Artefactos</p>
+        <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5vw,64px); line-height:1.05;">Objetos para <em>decorar tu casa.</em></h2>
+      </div>
+      <p style="margin:0; max-width:36ch; font-size:14px; opacity:.75;">Piezas seleccionadas por Patricia, de venta directa. Consultá disponibilidad por WhatsApp.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(4,1fr)'}; gap:clamp(16px,2vw,24px);">
+      ${artefactosHtml()}
+    </div>
+  </section>
+
+  <!-- 04 PROYECTOS -->
+  <section data-sec="proyectos" style="position:relative; color:#F4EFE4; background:var(--salvia);">
+    <div style="padding:clamp(48px,6vw,80px) 0;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; padding:0 clamp(20px,5vw,72px); margin-bottom:clamp(32px,5vh,56px);">
+        <div>
+          <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.8;">04 — Proyectos</p>
+          <h2 style="font-family:var(--serif); font-weight:400; font-size:clamp(44px,6.5vw,96px); line-height:.95; letter-spacing:-.02em; margin:0;">Proyectos <em>destacados</em></h2>
+        </div>
+        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">Deslizá para recorrer →</p>
+      </div>
+      <div style="overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;">
+        <div style="display:flex; width:max-content; gap:clamp(24px,4vw,64px); padding:0 clamp(20px,5vw,72px);">
+          ${featuredHtml()}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANTES -->
+  <section data-sec="antes" style="background:var(--arena); padding:clamp(64px,8vw,100px) clamp(20px,5vw,72px);">
+    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:36px;">
+      <div>
+        <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">05 — Transformaciones</p>
+        <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5vw,64px); line-height:1.05;">Antes <em>y después</em></h2>
+      </div>
+      <div style="display:flex; gap:10px;">
+        ${BA.map((c, i) => `<button data-ba-tab="${i}" style="padding:10px 20px; border-radius:999px; font-size:13px; font-weight:500; background:${baActive === i ? '#2F3828' : 'transparent'}; color:${baActive === i ? '#F4EFE4' : '#2F3828'}; border:1px solid ${baActive === i ? '#2F3828' : 'rgba(47,56,40,.35)'};">${esc(c.label)}</button>`).join('')}
+      </div>
+    </div>
+    <div id="cp-ba-slider" role="slider" aria-label="Comparar antes y después" aria-valuenow="${Math.round(baPos)}" aria-valuemin="0" aria-valuemax="100" tabindex="0" style="position:relative; width:100%; aspect-ratio:16/10; max-height:640px; border-radius:18px; overflow:hidden; touch-action:none; cursor:ew-resize;">
+      <img src="${BA[baActive].before}" alt="Antes: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute; inset:0; clip-path:inset(0 ${100 - baPos}% 0 0);"><img src="${BA[baActive].after}" alt="Después: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></div>
+      <span style="position:absolute; left:16px; top:16px; padding:6px 12px; border-radius:999px; background:rgba(47,56,40,.6); color:#F4EFE4; font-size:11px; letter-spacing:.14em; text-transform:uppercase;">Antes</span>
+      <span style="position:absolute; right:16px; top:16px; padding:6px 12px; border-radius:999px; background:rgba(47,56,40,.6); color:#F4EFE4; font-size:11px; letter-spacing:.14em; text-transform:uppercase;">Después</span>
+      <div style="position:absolute; top:0; bottom:0; left:${baPos}%; width:2px; background:#F4EFE4; transform:translateX(-1px);"></div>
+      <div style="position:absolute; top:50%; left:${baPos}%; width:48px; height:48px; border-radius:50%; background:#2F3828; color:#F4EFE4; display:flex; align-items:center; justify-content:center; font-size:14px; transform:translate(-50%,-50%);">◂ ▸</div>
+    </div>
+    <div style="margin-top:28px;">
+      <h3 style="margin:0 0 8px; font-family:var(--serif); font-weight:400; font-size:28px;">${esc(BA[baActive].label)}</h3>
+      <p style="margin:0 0 10px; font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.7;">${esc(BA[baActive].zona)} · ${BA[baActive].m2} m²</p>
+      <p style="margin:0; max-width:60ch;">${esc(BA[baActive].note)}</p>
+    </div>
+  </section>
+
+  <!-- 06 METODO -->
+  <section data-sec="metodo" id="cp-metodo" style="position:relative; height:420vh; background:#2F3828; color:#F4EFE4;">
+    <div style="position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 clamp(20px,5vw,72px);">
+      <div style="display:flex; align-items:center; gap:18px; padding-bottom:18px; margin-bottom:clamp(32px,5vw,56px); border-bottom:1px solid rgba(244,239,228,.2);">
+        <span style="font-size:12px; font-weight:500; letter-spacing:.1em;">06</span>
+        <span style="flex:1; height:1px; background:rgba(244,239,228,.25);"></span>
+        <span style="font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">Método</span>
+      </div>
+      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '1fr 1fr'}; gap:clamp(40px,6vw,80px); align-items:center;">
+        <div>
+          <h2 style="margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:clamp(32px,4.4vw,56px); line-height:1.08;">Trabajo <em>en el lugar.</em></h2>
+          <p style="margin:0 0 40px; max-width:40ch; font-size:15px; opacity:.85;">Escucho e interpreto lo que necesita cada proyecto, y busco materiales, proveedores y opciones reales.</p>
+          <div id="cp-steps-bar" style="display:flex; gap:12px; margin-bottom:36px;">${stepsBarHtml()}</div>
+          <div style="position:relative; height:140px;">${stepsPanelHtml()}</div>
+        </div>
+        <div style="position:relative; aspect-ratio:${mobile ? '4/3' : '1/1'}; border:1px solid rgba(244,239,228,.25); border-radius:16px; overflow:hidden;">
+          <div id="cp-steps-art" style="position:absolute; inset:0;">${stepsArtHtml()}</div>
+          <div style="position:absolute; left:20px; bottom:20px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; opacity:.75;" id="cp-steps-stage">${esc(STEPS[step].stage)} · <span id="cp-steps-count">0${step + 1}/04</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 SOBRE -->
+  <section data-sec="sobre" style="padding:clamp(64px,8vw,100px) clamp(20px,5vw,72px);">
+    <div data-reveal style="max-width:720px;">
+      <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">07 — Sobre mí</p>
+      <h2 style="margin:0 0 24px; font-family:var(--serif); font-weight:400; font-size:clamp(32px,4.6vw,58px); line-height:1.1;">Soy Patricia. Me gusta empezar <em>con la cinta métrica en la mano.</em></h2>
+      <p style="margin:0 0 18px; max-width:56ch;">Hace quince años que diseño casas, departamentos y locales. Antes de dibujar, voy al lugar: miro cómo entra la luz, cómo se mueve la gente, qué se puede conservar.</p>
+      <p style="margin:0 0 28px; max-width:56ch;">Después busco materiales y proveedores que existan de verdad, con precios y plazos reales, y acompaño la obra hasta el último detalle.</p>
+      <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.7;">Presencial en AMBA · Virtual en todo el país</p>
+    </div>
+  </section>
+
+  <!-- 08 CIERRE -->
+  <section data-sec="cierre" style="padding:clamp(64px,8vw,100px) clamp(20px,5vw,72px); background:var(--arena);">
+    <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '1fr 1fr'}; gap:clamp(40px,6vw,88px); align-items:start;">
+      <div data-reveal>
+        <p style="margin:0 0 20px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;">08 — Contacto</p>
+        <h2 style="margin:0 0 20px; font-family:var(--serif); font-weight:300; font-size:clamp(40px,7vw,100px); line-height:1;">Contame <em>tu espacio.</em></h2>
+        <p style="margin:0 0 32px; max-width:42ch;">Elegí qué querés transformar y te armo el mensaje. Lo enviás por WhatsApp y te respondo yo, Patricia.</p>
+        <p style="margin:0 0 14px; font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;">Tengo</p>
+        <div id="cp-chips" style="display:flex; flex-wrap:wrap; gap:10px;">
+          ${Object.keys(chips).map(k => `<button class="cp-chip" data-chip="${k}" aria-pressed="${chips[k]}" style="padding:10px 18px; border-radius:999px; border:1px solid ${chips[k] ? '#2F3828' : 'rgba(47,56,40,.3)'}; background:${chips[k] ? '#2F3828' : 'transparent'}; color:${chips[k] ? '#F4EFE4' : '#2F3828'}; font-size:14px;">${k}</button>`).join('')}
+        </div>
+      </div>
+      <div data-reveal style="transition-delay:.12s; background:#2F3828; color:#F4EFE4; border-radius:18px; padding:24px;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid rgba(244,239,228,.15);">
+          <span style="width:36px; height:36px; border-radius:50%; background:#838E6E; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:16px;">P</span>
+          <div><p style="margin:0; font-size:14px; font-weight:500;">Patricia · Casa Patt</p><p style="margin:0; font-size:12px; opacity:.6;">Responde en el día</p></div>
+        </div>
+        <p style="margin:0 0 6px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.55;">Tu mensaje · vista previa</p>
+        <div style="background:rgba(244,239,228,.08); border-radius:12px; padding:14px 16px; margin-bottom:8px;">
+          <p id="cp-msg-preview" style="margin:0; font-size:14px; line-height:1.5;">${esc(chipsMsg())}</p>
+        </div>
+        <p style="margin:0 0 20px; font-size:11px; opacity:.5;">ahora ✓✓</p>
+        <a id="cp-wa-send" href="${wa(chipsMsg())}" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px; border-radius:999px; background:#F4EFE4; color:#2F3828; font-size:14px; font-weight:500;">Enviar por WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FOOTER -->
+  <footer style="background:#2F3828; color:#F4EFE4; padding:clamp(72px,10vw,120px) clamp(20px,5vw,72px) 40px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:32px; margin-bottom:clamp(60px,8vw,100px);">
+      <div><p style="margin:0 0 14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.6;">Proyectos</p><p style="margin:0;">Residencial · Comercial</p></div>
+      <div><p style="margin:0 0 14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.6;">Zona</p><p style="margin:0;">Buenos Aires, con proyectos en todo el país.<br>Asesoramiento presencial y virtual.</p></div>
+      <div><p style="margin:0 0 14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.6;">Instagram</p><p style="margin:0;"><a href="https://instagram.com/casapatt.interiorismo" target="_blank" rel="noopener" style="color:#F4EFE4;">@casapatt.interiorismo</a></p></div>
+      <div><p style="margin:0 0 14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.6;">Contacto</p><p style="margin:0 0 6px;"><a href="${wa('Hola Patricia, vi tu web y quiero contarte sobre mi espacio.')}" target="_blank" rel="noopener" style="color:#F4EFE4;">+54 9 11 5555-0123</a></p><p style="margin:0;"><a href="mailto:hola@casapatt.com.ar" style="color:#F4EFE4;">hola@casapatt.com.ar</a></p></div>
+    </div>
+    <h2 style="margin:0 0 32px; font-family:var(--serif); font-weight:300; font-size:clamp(48px,10vw,160px); line-height:.9;">CASA PATT</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:20px; border-top:1px solid rgba(244,239,228,.15); font-size:12px; opacity:.6;">
+      <span>© 2026 Casa Patt Interiorismo</span>
+      <span>Fotos: proyectos propios de Casa Patt</span>
+    </div>
+  </footer>
+</main>
+${serviciosScreenHtml()}
+${proyectosScreenHtml()}
+${projectModalHtml()}`;
+  }
+
+  /* ===== full-screen page transition ("Casa Patt" curtain) ===== */
+  let transitioning = false;
+  function pageTransition(action) {
+    if (reduce || transitioning) { action(); return; }
+    const overlay = document.getElementById('cp-transition');
+    if (!overlay) { action(); return; }
+    transitioning = true;
+    overlay.style.pointerEvents = 'auto';
+    overlay.style.transformOrigin = 'bottom';
+    overlay.style.transform = 'scaleY(1)';
+    const onCoverEnd = (e) => {
+      if (e.propertyName !== 'transform') return;
+      overlay.removeEventListener('transitionend', onCoverEnd);
+      action();
+      setTimeout(() => {
+        overlay.style.transformOrigin = 'top';
+        overlay.style.transform = 'scaleY(0)';
+        const onLeaveEnd = (e2) => {
+          if (e2.propertyName !== 'transform') return;
+          overlay.removeEventListener('transitionend', onLeaveEnd);
+          overlay.style.pointerEvents = 'none';
+          transitioning = false;
+        };
+        overlay.addEventListener('transitionend', onLeaveEnd);
+      }, 300);
+    };
+    overlay.addEventListener('transitionend', onCoverEnd);
+  }
+
+  /* ===================== RENDER / WIRE ===================== */
+  const root = document.getElementById('app');
+  function render() {
+    root.innerHTML = page();
+    wire();
+    requestAnimationFrame(() => {
+      if (!reduce) {
+        const vid = document.getElementById('cp-hero-vid');
+        if (vid) { vid.style.width = '100%'; vid.style.height = '100vh'; vid.style.borderRadius = '0'; vid.style.left = '0'; vid.style.top = '0'; vid.style.transform = 'none'; }
+        setTimeout(() => { const t = document.getElementById('cp-hero-txt'); if (t) { t.style.opacity = '1'; t.style.transform = 'none'; } }, 900);
+      } else {
+        const vid = document.getElementById('cp-hero-vid');
+        if (vid) { vid.style.width = '100%'; vid.style.height = '100vh'; vid.style.borderRadius = '0'; vid.style.left = '0'; vid.style.top = '0'; vid.style.transform = 'none'; }
+        const t = document.getElementById('cp-hero-txt'); if (t) { t.style.opacity = '1'; t.style.transform = 'none'; }
+      }
+    });
+  }
+
+  function wire() {
+    root.querySelectorAll('[data-tile-box]').forEach(box => {
+      const ti = +box.getAttribute('data-tile-box');
+      if (!mobile) {
+        box.addEventListener('mouseenter', () => { box.querySelector('img').style.filter = 'brightness(.85)'; box.querySelectorAll('.cp-pin').forEach(p => p.style.opacity = '1'); });
+        box.addEventListener('mouseleave', () => {
+          box.querySelector('img').style.filter = 'none';
+          if (activeTile === ti) { activeTile = null; activePin = null; render(); return; }
+          box.querySelectorAll('.cp-pin').forEach(p => p.style.opacity = '0');
+        });
+      }
+    });
+    root.querySelectorAll('.cp-pin').forEach(btn => {
+      const ti = +btn.getAttribute('data-tile'), pi = +btn.getAttribute('data-pin');
+      if (!mobile) {
+        btn.addEventListener('mouseenter', () => {
+          if (activeTile === ti && activePin === pi) return;
+          activeTile = ti; activePin = pi; render();
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (activeTile === ti && activePin === pi) { activeTile = null; activePin = null; render(); }
+        });
+      } else {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (activeTile === ti && activePin === pi) { activeTile = null; activePin = null; } else { activeTile = ti; activePin = pi; }
+          render();
+        });
+      }
+    });
+    root.querySelectorAll('[data-close-ficha]').forEach(btn => btn.addEventListener('click', () => { activeTile = null; activePin = null; render(); }));
+
+    root.querySelectorAll('.cp-svc-toggle').forEach(btn => btn.addEventListener('click', () => {
+      svcHome = +btn.getAttribute('data-i');
+      render();
+    }));
+
+    root.querySelectorAll('[data-ba-tab]').forEach(btn => btn.addEventListener('click', () => { baActive = +btn.getAttribute('data-ba-tab'); baPos = 50; render(); setupBaAutoplay(); }));
+    setupBaDrag();
+    setupBaAutoplay();
+
+    root.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => { step = +btn.getAttribute('data-step'); updateSteps(); }));
+
+    root.querySelectorAll('[data-chip]').forEach(btn => btn.addEventListener('click', () => {
+      chips[btn.getAttribute('data-chip')] = !chips[btn.getAttribute('data-chip')];
+      render();
+    }));
+
+    const logo = document.getElementById('cp-logo');
+    if (logo) logo.addEventListener('click', () => { openScreen = null; pageTransition(() => window.scrollTo({ top: 0, behavior: 'auto' })); });
+
+    root.querySelectorAll('.cp-navlink').forEach(btn => btn.addEventListener('click', () => {
+      const sec = btn.getAttribute('data-nav');
+      if (sec === 'servicios' || sec === 'proyectos') { openFullScreen(sec); return; }
+      openScreen = null;
+      const target = root.querySelector(`[data-sec="${sec}"]`);
+      if (!target) return;
+      pageTransition(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    }));
+
+    root.querySelectorAll('[data-project-card]').forEach(card => card.addEventListener('click', () => {
+      openProject = +card.getAttribute('data-project-card');
+      projectImg = 0;
+      projectScrollTop = 0;
+      render();
+    }));
+    root.querySelectorAll('[data-project-img]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      projectImg = +btn.getAttribute('data-project-img');
+      render();
+    }));
+    root.querySelectorAll('[data-close-project]').forEach(el => el.addEventListener('click', () => { openProject = null; projectScrollTop = 0; render(); }));
+
+    root.querySelectorAll('[data-view-all-projects]').forEach(btn => btn.addEventListener('click', () => openFullScreen('proyectos')));
+    root.querySelectorAll('[data-close-screen]').forEach(btn => btn.addEventListener('click', () => {
+      openScreen = null;
+      render();
+      window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+    }));
+
+    const projectScreenEl = document.getElementById('cp-project-screen');
+    if (projectScreenEl) {
+      projectScreenEl.scrollTop = projectScrollTop;
+      projectScreenEl.addEventListener('scroll', () => { projectScrollTop = projectScreenEl.scrollTop; });
+    }
+
+    const screenEl = document.getElementById('cp-screen-servicios') || document.getElementById('cp-screen-proyectos');
+    if (screenEl) {
+      screenEl.scrollTop = screenScrollTop;
+      screenEl.addEventListener('scroll', () => { screenScrollTop = screenEl.scrollTop; });
+    }
+
+    setupReveal();
+  }
+
+  /* ===== before/after drag + autoplay ===== */
+  function setupBaDrag() {
+    const el = document.getElementById('cp-ba-slider');
+    if (!el) return;
+    const setFromClientX = (clientX) => {
+      const r = el.getBoundingClientRect();
+      baPos = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+      el.style.setProperty('--x', baPos + '%');
+      const clip = el.children[1]; if (clip) clip.style.clipPath = `inset(0 ${100 - baPos}% 0 0)`;
+      const line = el.children[4]; if (line) line.style.left = baPos + '%';
+      const handle = el.children[5]; if (handle) handle.style.left = baPos + '%';
+    };
+    el.addEventListener('pointerdown', (e) => { baDragging = true; if (baRaf) cancelAnimationFrame(baRaf); el.setPointerCapture(e.pointerId); setFromClientX(e.clientX); });
+    el.addEventListener('pointermove', (e) => { if (baDragging) setFromClientX(e.clientX); });
+    el.addEventListener('pointerup', () => { baDragging = false; });
+    el.addEventListener('pointercancel', () => { baDragging = false; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { baPos = Math.max(0, baPos - 5); render(); } if (e.key === 'ArrowRight') { baPos = Math.min(100, baPos + 5); render(); } });
+  }
+  function setupBaAutoplay() {
+    if (reduce) return;
+    const el = document.getElementById('cp-ba-slider');
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { sweep(); io.disconnect(); }
+      });
+    }, { threshold: .5 });
+    io.observe(el);
+    function sweep() {
+      const seq = [50, 80, 24, 50], dur = 3200, start = performance.now();
+      function tick(now) {
+        if (baDragging) return;
+        const t = Math.min(1, (now - start) / dur);
+        const seg = Math.min(2, Math.floor(t * 3));
+        const segT = Math.min(1, (t * 3) - seg);
+        const ease = segT < .5 ? 2 * segT * segT : 1 - Math.pow(-2 * segT + 2, 2) / 2;
+        baPos = seq[seg] + (seq[seg + 1] - seq[seg]) * ease;
+        const clip = el.children[1]; if (clip) clip.style.clipPath = `inset(0 ${100 - baPos}% 0 0)`;
+        const line = el.children[4]; if (line) line.style.left = baPos + '%';
+        const handle = el.children[5]; if (handle) handle.style.left = baPos + '%';
+        if (t < 1) baRaf = requestAnimationFrame(tick); else render();
+      }
+      baRaf = requestAnimationFrame(tick);
+    }
+  }
+
+  function updateSteps() {
+    document.querySelectorAll('[data-step]').forEach((btn, i) => { btn.style.borderTopColor = i <= step ? '#F4EFE4' : 'rgba(244,239,228,.3)'; btn.querySelector('span').style.opacity = i === step ? 1 : .55; });
+    const panels = document.querySelectorAll('#cp-steps-bar').length ? document.querySelectorAll('section[data-sec="metodo"] > div > div > div:nth-child(2) > div > div') : [];
+    render();
+  }
+
+  function setupReveal() {
+    const els = root.querySelectorAll('[data-reveal]');
+    if (reduce) { els.forEach(el => el.setAttribute('data-reveal', 'on')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.setAttribute('data-reveal', 'on'); io.unobserve(entry.target); } });
+    }, { threshold: .15 });
+    els.forEach(el => io.observe(el));
+  }
+  /* ===== scroll-driven: frase reveal + metodo progress + active section + fab ===== */
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      // frase word reveal
+      const frase = document.getElementById('cp-frase');
+      if (frase) {
+        const r = frase.getBoundingClientRect();
+        const total = r.height + window.innerHeight * .6;
+        const progressed = Math.max(0, Math.min(1, (window.innerHeight * .8 - r.top) / total));
+        const words = frase.querySelectorAll('[data-fw]');
+        const n = words.length;
+        words.forEach((w, i) => { w.style.opacity = i / n < progressed ? '1' : '.16'; });
+      }
+      // metodo pinned progress
+      const metodo = document.getElementById('cp-metodo');
+      if (metodo) {
+        const r = metodo.getBoundingClientRect();
+        const mp = Math.max(0, Math.min(.999, -r.top / (r.height - window.innerHeight)));
+        const ns = Math.min(3, Math.floor(mp * 4));
+        if (ns !== step && r.top < window.innerHeight && r.bottom > 0) { step = ns; updateStepsLite(); }
+      }
+      // active section + fab
+      const sections = document.querySelectorAll('[data-sec]');
+      let current = activeSection;
+      sections.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < window.innerHeight * .5 && r.bottom > window.innerHeight * .5) current = s.getAttribute('data-sec'); });
+      if (current !== activeSection) {
+        activeSection = current;
+        const fab = document.getElementById('cp-fab'), label = document.getElementById('cp-fab-label');
+        if (fab && label) {
+          const hide = activeSection === 'hero' || activeSection === 'cierre';
+          fab.style.opacity = hide ? '0' : '1';
+          fab.style.transform = hide ? 'translateY(20px)' : 'translateY(0)';
+          fab.style.pointerEvents = hide ? 'none' : 'auto';
+          label.style.opacity = '0';
+          setTimeout(() => { label.textContent = fabLabelFor(activeSection); label.style.opacity = '1'; fab.setAttribute('href', wa(fabMsgFor(activeSection))); }, 180);
+        }
+        const key = navKey(activeSection);
+        document.querySelectorAll('.cp-navlink').forEach(btn => {
+          const match = btn.getAttribute('data-nav') === key;
+          btn.style.color = match ? '#2F3828' : 'rgba(47,56,40,.55)';
+          btn.style.fontWeight = match ? '600' : '500';
+        });
+      }
+    });
+  }
+  function updateStepsLite() {
+    document.querySelectorAll('[data-step]').forEach((btn, i) => { btn.style.borderTopColor = i <= step ? '#F4EFE4' : 'rgba(244,239,228,.3)'; const s = btn.querySelector('span'); if (s) s.style.opacity = i === step ? 1 : .55; });
+    const stage = document.getElementById('cp-steps-stage'), count = document.getElementById('cp-steps-count');
+    if (stage) stage.innerHTML = esc(STEPS[step].stage) + ' · <span id="cp-steps-count">0' + (step + 1) + '/04</span>';
+    document.querySelectorAll('section[data-sec="metodo"] #cp-steps-art > div').forEach((d, i) => { d.style.opacity = step === i ? '1' : '0'; });
+    const panelWrap = document.querySelector('section[data-sec="metodo"] div[style*="height:140px"]');
+    if (panelWrap) panelWrap.innerHTML = stepsPanelHtml();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nowMobile = window.innerWidth < 760;
+      if (nowMobile !== mobile) { mobile = nowMobile; render(); }
+    }, 200);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (openProject !== null) { openProject = null; render(); }
+    else if (openScreen !== null) { openScreen = null; render(); window.scrollTo({ top: savedScrollY, behavior: 'auto' }); }
+  });
+
+  render();
+})();
