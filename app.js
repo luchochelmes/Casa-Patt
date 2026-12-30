@@ -236,7 +236,7 @@
     return PROJECTS.map((p, i) => `
       <button data-project-card="${i}" style="width:clamp(250px,26vw,380px); text-align:left; scroll-snap-align:start; flex-shrink:0; cursor:pointer; display:flex; flex-direction:column;">
         <div style="position:relative; aspect-ratio:4/5; max-height:56vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
-          <img src="${p.img}" alt="${esc(p.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+          <img src="${p.img}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:20px; min-height:clamp(70px,9vw,88px);">
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
@@ -302,7 +302,7 @@
     </div>
 
     <div style="position:relative; width:100%; aspect-ratio:${mobile ? '4/5' : '21/9'}; max-height:78vh;">
-      <img src="${activeImg}" alt="${esc(p.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <img id="cp-project-hero-img" src="${activeImg}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity .28s var(--ease);">
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(47,56,40,.72) 0%, rgba(47,56,40,.1) 45%, rgba(47,56,40,0) 70%);"></div>
       <div style="position:absolute; left:0; right:0; bottom:0; padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px); color:#F4EFE4;">
         <p style="margin:0 0 14px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.85;">Proyecto ${p.n} · ${esc(p.type)}</p>
@@ -312,7 +312,7 @@
 
     ${imgs.length > 1 ? `
     <div style="display:flex; gap:10px; padding:16px clamp(20px,5vw,72px); overflow-x:auto; border-bottom:1px solid rgba(47,56,40,.12);">
-      ${imgs.map((src, idx) => `<button data-project-img="${idx}" style="flex-shrink:0; width:96px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; cursor:pointer; opacity:${idx === projectImg ? 1 : .55}; outline:${idx === projectImg ? '2px solid #2F3828' : 'none'}; outline-offset:2px;"><img src="${src}" alt="" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></button>`).join('')}
+      ${imgs.map((src, idx) => `<button data-project-img="${idx}" style="flex-shrink:0; width:96px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; cursor:pointer; opacity:${idx === projectImg ? 1 : .55}; outline:${idx === projectImg ? '2px solid #2F3828' : 'none'}; outline-offset:2px; transition:opacity .3s var(--ease);"><img src="${src}" alt="" decoding="async" style="width:100%; height:100%; object-fit:cover;"></button>`).join('')}
     </div>` : ''}
 
     <div style="max-width:1040px; margin:0 auto; padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
@@ -897,8 +897,24 @@ ${projectModalHtml()}`;
     }));
     root.querySelectorAll('[data-project-img]').forEach(btn => btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      projectImg = +btn.getAttribute('data-project-img');
-      render();
+      const idx = +btn.getAttribute('data-project-img');
+      if (idx === projectImg) return;
+      const p = PROJECTS[openProject];
+      const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
+      const nextSrc = imgs[Math.min(idx, imgs.length - 1)];
+      const hero = document.getElementById('cp-project-hero-img');
+      root.querySelectorAll('[data-project-img]').forEach(b => {
+        const on = +b.getAttribute('data-project-img') === idx;
+        b.style.opacity = on ? '1' : '.55';
+        b.style.outline = on ? '2px solid #2F3828' : 'none';
+      });
+      projectImg = idx;
+      if (!hero || reduce) { if (hero) hero.src = nextSrc; return; }
+      hero.style.opacity = '0';
+      setTimeout(() => {
+        hero.src = nextSrc;
+        hero.style.opacity = '1';
+      }, 220);
     }));
     root.querySelectorAll('[data-close-project]').forEach(el => el.addEventListener('click', () => {
       openProject = null; projectScrollTop = 0;
