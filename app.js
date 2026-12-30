@@ -72,12 +72,11 @@
       ] }
   ];
 
-  const ARTEFACTOS = [
-    { n: '01', t: 'Jarrón Barro', mat: 'Cerámica artesanal', price: '$42.000', tone: 'arena', note: 'Pieza torneada a mano, ideal para flores secas o como objeto solo sobre una mesa de centro.' },
-    { n: '02', t: 'Espejo Latón', mat: 'Latón envejecido', price: '$68.000', tone: 'salvia', note: 'Marco circular en latón con pátina natural. Suma luz y profundidad a cualquier pared.' },
-    { n: '03', t: 'Candelabro Hierro', mat: 'Hierro forjado', price: '$29.500', tone: 'profundo', note: 'Tres brazos, forjado a mano. Queda bien solo o combinado en pares sobre una mesa larga.' },
-    { n: '04', t: 'Bandeja Paraíso', mat: 'Madera de paraíso', price: '$24.000', tone: 'arena', note: 'Tabla maciza con asas talladas, para servir o como centro de mesa decorativo.' }
-  ];
+  // TODO: Patricia va a mandar nombre, descripción y precio de cada pieza — mientras tanto se muestran solo las fotos.
+  const ARTEFACTOS = Array.from({ length: 15 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return { n, t: `Pieza ${n}`, img: `/images/artefactos/pieza-${n}.jpeg` };
+  });
 
   const BA = [
     { label: 'Casa Lucía', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros, convertida en una casa luminosa con el patio integrado al comedor.', before: '/images/antes/casa-lucia-antes.jpg', after: '/images/antes/casa-lucia-despues.jpg' },
@@ -405,30 +404,13 @@
   </div>`;
   }
 
-  function artefactoIconHtml(i) {
-    const icons = [
-      '<path d="M50 20 C 38 20, 34 32, 38 44 C 40 50, 40 58, 36 66 L 64 66 C 60 58, 60 50, 62 44 C 66 32, 62 20, 50 20 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-      '<circle cx="50" cy="44" r="26" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="44" r="20" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>',
-      '<line x1="50" y1="20" x2="50" y2="70" stroke="currentColor" stroke-width="1.6"/><line x1="26" y1="30" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><line x1="74" y1="30" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><circle cx="26" cy="27" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="74" cy="27" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
-      '<rect x="20" y="40" width="60" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="20" y1="40" x2="30" y2="26" stroke="currentColor" stroke-width="1.6"/><line x1="80" y1="40" x2="70" y2="26" stroke="currentColor" stroke-width="1.6"/>',
-      '<rect x="24" y="28" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M34 28 Q 50 40, 66 28" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>',
-      '<path d="M32 70 L32 46 C 32 32, 68 32, 68 46 L68 70" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="50" y1="46" x2="50" y2="20" stroke="currentColor" stroke-width="1.6"/><rect x="42" y="12" width="16" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>'
-    ];
-    return `<svg viewBox="0 0 100 86" width="40%" style="color:inherit; opacity:.7;">${icons[i % icons.length]}</svg>`;
-  }
   function artefactosHtml() {
-    return ARTEFACTOS.map((a, i) => `
+    return ARTEFACTOS.map((a) => `
       <div style="display:flex; flex-direction:column;">
-        <div style="position:relative; aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden; background:${TONE_BG[a.tone]}; color:${TONE_FG[a.tone]}; display:flex; align-items:center; justify-content:center;">
-          ${artefactoIconHtml(i)}
+        <div style="position:relative; aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden; background:var(--crema);">
+          <img src="${a.img}" alt="${esc(a.t)}" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:12px;">
-          <span style="font-family:var(--serif); font-size:clamp(16px,1.5vw,19px); line-height:1;">${esc(a.t)}</span>
-          <span style="font-family:var(--serif); font-size:14px;">${esc(a.price)}</span>
-        </div>
-        <p style="margin:4px 0 0; font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.6;">${esc(a.mat)}</p>
-        <p style="margin:8px 0 12px; font-size:12px; line-height:1.5; opacity:.82;">${esc(a.note)}</p>
-        <a href="${wa('Hola Patricia, me interesa el artefacto ' + a.t + ' (' + a.price + ').')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; width:fit-content; padding:8px 14px; border-radius:999px; border:1px solid rgba(47,56,40,.3); font-size:12px; font-weight:500;">Me interesa <span aria-hidden="true">→</span></a>
+        <a href="${wa('Hola Patricia, vi la ' + a.t + ' en tu web y me gustaría coordinar la compra.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; width:fit-content; margin-top:12px; padding:8px 14px; border-radius:999px; border:1px solid rgba(47,56,40,.3); font-size:12px; font-weight:500;">Me interesa <span aria-hidden="true">→</span></a>
       </div>`).join('');
   }
 
