@@ -36,39 +36,55 @@
     { t: 'Dirección de obra', photo: 'obra en construcción', img: '/images/servicios/direccion-de-obra.jpeg', d: 'Coordinamos gremios, proveedores y tiempos para que la obra avance sin que tengas que estar encima todos los días.' }
   ];
 
+  // TODO: Patricia va a confirmar zona exacta, m² y bajada de texto real de cada proyecto — por ahora son estimaciones a partir de las fotos.
   const PROJECTS = [
-    { n: '01', slug: 'casa-lucia', t: 'Casa Lucía', type: 'Residencial', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros: abrimos la circulación al patio y recuperamos los pisos de pinotea.', img: '/images/proyectos/casa-lucia.jpg',
-      imgs: ['/images/proyectos/casa-lucia.jpg', '/images/espacios/livings.webp', '/images/espacios/cocinas.webp', '/images/espacios/dormitorios.webp'],
-      encargo: 'Casa chorizo de 1930 con ambientes oscuros y una circulación lineal que no dialogaba con el patio. Nos pidieron abrirla hacia la luz sin perder su carácter original.',
-      resultado: 'Una casa luminosa, con el patio integrado al comedor como una habitación más y la memoria de sus pisos de pinotea recuperada.',
+    { n: '01', slug: 'casa-residencial', t: 'Casa Residencial', type: 'Residencial', zona: 'CABA', m2: 220, note: 'Una casa de dos plantas con mucha luz natural: livings con cerramiento vidriado al jardín y una paleta cálida en madera y cuero.', img: '/images/proyectos/casa-residencial/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/casa-residencial/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Una casa amplia que necesitaba unificar su estética y aprovechar mejor la luz natural en los ambientes comunes.',
+      resultado: 'Livings conectados con el jardín a través de grandes paños vidriados, pisos de madera renovados y una paleta cálida y consistente en toda la casa.',
       decisiones: [
-        { t: 'Por qué recuperar la pinotea', why: 'Es la madera original de la casa: tiene memoria y una calidez que una madera nueva no iguala. Se lijó y laqueó in situ en vez de reemplazarla.' },
-        { t: 'Por qué abrir al patio', why: 'La luz de la tarde entraba solo por el frente. Correr el paño vidriado del fondo trajo esa luz al comedor durante todo el día.' },
-        { t: 'Por qué mantener la circulación chorizo', why: 'Demoler los muros de carga hubiera encarecido la obra sin necesidad: se trabajó con las aberturas existentes para ganar amplitud sin perder estructura.' }
+        { t: 'Por qué un cerramiento vidriado al jardín', why: 'Conecta visualmente el living con el exterior durante todo el día y hace que un ambiente grande se sienta integrado a un espacio aún mayor.' },
+        { t: 'Por qué una paleta en madera y cuero', why: 'Son materiales nobles que envejecen bien y le dan calidez a ambientes de planta libre sin necesidad de muchos colores.' }
       ] },
-    { n: '02', slug: 'depto-colegiales', t: 'Depto Colegiales', type: 'Residencial', zona: 'Colegiales, CABA', m2: 68, note: 'Tiramos el muro de la cocina y armamos una isla que también es escritorio. Mismo metraje, el doble de luz.', img: '/images/proyectos/depto-colegiales.webp',
-      imgs: ['/images/proyectos/depto-colegiales.webp', '/images/antes/colegiales-antes.jpeg', '/images/antes/colegiales-despues.jpg'],
-      encargo: 'Depto de 68 m² con cocina cerrada y living chico: dos ambientes resueltos pero sin diálogo entre ellos, y la necesidad de trabajar desde casa.',
-      resultado: 'Un solo ambiente integrado con una isla que también es escritorio. Mismo metraje, el doble de luz y de uso.',
+    { n: '02', slug: 'edificio-sdr', t: 'Edificio SDR', type: 'Arquitectura', zona: 'CABA', m2: 300, note: 'Un edificio boutique de hormigón visto, con una fachada de noche que combina luz cálida y tramas de madera.', img: '/images/proyectos/edificio-sdr/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/edificio-sdr/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Un edificio pequeño donde la estructura de hormigón visto debía ser protagonista, tanto afuera como en cada unidad.',
+      resultado: 'Una fachada de carácter propio, con columnas e interiores en hormigón a la vista, cocinas en isla negra y baños en mármol que no le restan protagonismo a la arquitectura.',
       decisiones: [
-        { t: 'Por qué una isla y no una barra', why: 'La isla permite circular por los cuatro lados y suma superficie de trabajo; la barra hubiera resuelto menos funciones en el mismo lugar.' },
-        { t: 'Por qué integrar cocina y living', why: 'El departamento se usa para vivir y trabajar desde casa: una sola habitación luminosa rinde más que dos chicas y oscuras.' }
+        { t: 'Por qué dejar el hormigón a la vista', why: 'Es la estructura real del edificio: revestirla hubiera escondido su carácter. Se trabajó el terminado para que quedara prolijo sin perder su textura cruda.' },
+        { t: 'Por qué una cocina en negro', why: 'En un interior dominado por el gris del hormigón, el negro mate da contraste sin introducir un color ajeno a la paleta.' }
       ] },
-    { n: '03', slug: 'ph-villa-crespo', t: 'PH Villa Crespo', type: 'Residencial', zona: 'Villa Crespo, CABA', m2: 95, note: 'Muebles heredados, una paleta cálida y luz en tres alturas de iluminación. Sin obra, en cuatro semanas.', img: '/images/proyectos/ph-villa-crespo.jpg',
-      imgs: ['/images/proyectos/ph-villa-crespo.jpg'],
-      encargo: 'Un PH con muebles heredados y ambientes sin una paleta en común, sin presupuesto ni tiempo para hacer obra.',
-      resultado: 'Una paleta cálida y unificada, con tres alturas de iluminación resueltas en cuatro semanas, sin romper una sola pared.',
+    { n: '03', slug: 'deptos-lumiere', t: 'Deptos Lumiere', type: 'Residencial', zona: 'CABA', m2: 75, note: 'Un departamento en altura con un rooftop con vista a la ciudad como gran protagonista, y baños terminados en mármol.', img: '/images/proyectos/deptos-lumiere/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/deptos-lumiere/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Un departamento a estrenar en un edificio de categoría, donde había que definir terminaciones y aprovechar la vista del rooftop compartido.',
+      resultado: 'Interiores en mármol y una cocina en blanco y negro que acompañan, sin competir, la vista panorámica del rooftop del edificio.',
       decisiones: [
-        { t: 'Por qué no hacer obra', why: 'Los muebles heredados tenían valor afectivo y buena calidad: el trabajo fue de curaduría y paleta, no de demolición.' },
-        { t: 'Por qué tres alturas de luz', why: 'Una sola fuente cenital aplana el ambiente. Combinar luz de piso, mesa y techo da profundidad incluso en ambientes chicos.' }
+        { t: 'Por qué mármol en los baños', why: 'En un departamento a estrenar, es una terminación que no pasa de moda y suma valor real al metro cuadrado.' },
+        { t: 'Por qué no sobrecargar el rooftop', why: 'La vista ya es el punto fuerte del espacio: el mobiliario se eligió bajo y discreto para no taparla.' }
       ] },
-    { n: '04', slug: 'local-comercial', t: 'Local Comercial', type: 'Comercial', zona: 'CABA', m2: 70, note: 'Estanterías de paraíso macizo y estructura en metal pintado para un local que se abre a la calle.', img: '/images/proyectos/local-comercial.jpg',
-      imgs: ['/images/proyectos/local-comercial.jpg', '/images/espacios/comercial.jpg', '/images/espacios/detalles.jpg'],
-      encargo: 'Un local que necesitaba abrirse a la calle y funcionar como vidriera viva, con mobiliario que resistiera alta rotación.',
-      resultado: 'Estanterías de paraíso macizo y una estructura en metal pintado que ordenan el espacio sin pesar visualmente.',
+    { n: '04', slug: 'depto-armani', t: 'Depto Armani', type: 'Residencial · Alquiler temporario', zona: 'CABA', m2: 90, note: 'Un departamento para alquiler temporario con varios dormitorios, gimnasio propio y un balcón con vista al atardecer.', img: '/images/proyectos/depto-armani/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/depto-armani/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Un departamento pensado para alquiler temporario, que debía verse impecable en fotos y funcionar para distintos tipos de huéspedes.',
+      resultado: 'Dormitorios prolijos y neutros, un gimnasio propio equipado y un balcón con una vista de atardecer que se volvió la imagen de la propiedad.',
       decisiones: [
-        { t: 'Por qué paraíso macizo', why: 'Es una madera liviana y económica que se repara con un lijado en vez de reemplazarse, ideal para un local con alta rotación de mercadería.' },
-        { t: 'Por qué metal pintado en negro', why: 'Da estructura y contraste sin competir con la madera clara ni con los productos exhibidos.' }
+        { t: 'Por qué una paleta neutra en los dormitorios', why: 'En un alquiler temporario conviene un estilo atemporal que les guste a huéspedes distintos, no una propuesta muy personal.' },
+        { t: 'Por qué destacar el balcón', why: 'La vista al atardecer es un diferencial real de la unidad: se lo dejó despejado, sin muebles que le quitaran protagonismo.' }
+      ] },
+    { n: '05', slug: 'oficinas-container', t: 'Oficinas Container', type: 'Comercial', zona: 'CABA', m2: 45, note: 'Oficinas armadas sobre contenedores, con carpintería a medida para kitchenette y puestos de trabajo en línea.', img: '/images/proyectos/oficinas-container/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/oficinas-container/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Un espacio de oficinas rápido de montar, sobre contenedores, que no debía sentirse improvisado por dentro.',
+      resultado: 'Puestos de trabajo en línea con buena luz natural y una kitchenette con carpintería a medida que aprovecha cada centímetro del módulo.',
+      decisiones: [
+        { t: 'Por qué carpintería a medida en la kitchenette', why: 'El ancho del contenedor es fijo: muebles a medida son la única forma de aprovechar bien el espacio sin que se sienta angosto.' },
+        { t: 'Por qué escritorios en línea', why: 'Maximiza la superficie de trabajo y mantiene libre la circulación central en un módulo angosto.' }
+      ] },
+    { n: '06', slug: 'sum-industrial', t: 'SUM Industrial', type: 'Amenities', zona: 'CABA', m2: 60, note: 'Un salón de usos múltiples de estética industrial, con techo de policarbonato, mesa larga de madera y mucho verde.', img: '/images/proyectos/sum-industrial/01.jpg',
+      imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/sum-industrial/${String(i + 1).padStart(2, '0')}.jpg`),
+      encargo: 'Un SUM de edificio que debía sentirse luminoso y versátil, para reuniones de consorcio y uso social por igual.',
+      resultado: 'Una mesa larga de madera bajo un techo de policarbonato que deja pasar la luz, paredes de hormigón y mucho verde que suaviza la estética industrial.',
+      decisiones: [
+        { t: 'Por qué un techo de policarbonato', why: 'Deja pasar luz natural todo el día sin necesidad de prender artificial, y es más económico que una claraboya tradicional.' },
+        { t: 'Por qué sumar tanto verde', why: 'En un espacio de líneas rectas y materiales fríos, las plantas aportan la calidez que le faltaba a la estética industrial.' }
       ] }
   ];
 

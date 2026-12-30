@@ -3,25 +3,35 @@ export const config = { matcher: '/proyectos/:slug' };
 const SITE = 'https://casa-patt.vercel.app';
 
 const META = {
-  'casa-lucia': {
-    title: 'Casa Lucía · Casa Patt',
-    description: 'Casa chorizo de 1930 en Palermo, reformada por Casa Patt: circulación abierta al patio y pisos de pinotea recuperados.',
-    image: SITE + '/images/proyectos/casa-lucia.jpg'
+  'casa-residencial': {
+    title: 'Casa Residencial · Casa Patt',
+    description: 'Casa de dos plantas en CABA con livings vidriados al jardín y una paleta cálida en madera y cuero.',
+    image: SITE + '/images/proyectos/casa-residencial/01.jpg'
   },
-  'depto-colegiales': {
-    title: 'Depto Colegiales · Casa Patt',
-    description: 'Departamento de 68 m² en Colegiales: cocina y living integrados con una isla que también es escritorio.',
-    image: SITE + '/images/proyectos/depto-colegiales.webp'
+  'edificio-sdr': {
+    title: 'Edificio SDR · Casa Patt',
+    description: 'Edificio boutique de hormigón visto, con fachada nocturna en madera y luz cálida.',
+    image: SITE + '/images/proyectos/edificio-sdr/01.jpg'
   },
-  'ph-villa-crespo': {
-    title: 'PH Villa Crespo · Casa Patt',
-    description: 'PH en Villa Crespo resuelto sin obra en cuatro semanas: paleta unificada y tres alturas de iluminación.',
-    image: SITE + '/images/proyectos/ph-villa-crespo.jpg'
+  'deptos-lumiere': {
+    title: 'Deptos Lumiere · Casa Patt',
+    description: 'Departamento en altura con rooftop panorámico y baños terminados en mármol.',
+    image: SITE + '/images/proyectos/deptos-lumiere/01.jpg'
   },
-  'local-comercial': {
-    title: 'Local Comercial · Casa Patt',
-    description: 'Local comercial en CABA abierto a la calle, con estanterías de paraíso macizo y estructura en metal pintado.',
-    image: SITE + '/images/proyectos/local-comercial.jpg'
+  'depto-armani': {
+    title: 'Depto Armani · Casa Patt',
+    description: 'Departamento para alquiler temporario con gimnasio propio y balcón con vista al atardecer.',
+    image: SITE + '/images/proyectos/depto-armani/01.jpg'
+  },
+  'oficinas-container': {
+    title: 'Oficinas Container · Casa Patt',
+    description: 'Oficinas sobre contenedores con carpintería a medida y puestos de trabajo en línea.',
+    image: SITE + '/images/proyectos/oficinas-container/01.jpg'
+  },
+  'sum-industrial': {
+    title: 'SUM Industrial · Casa Patt',
+    description: 'Salón de usos múltiples de estética industrial, con techo de policarbonato y mesa larga de madera.',
+    image: SITE + '/images/proyectos/sum-industrial/01.jpg'
   }
 };
 
