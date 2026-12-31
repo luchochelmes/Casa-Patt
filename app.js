@@ -18,17 +18,17 @@
   const SPACES = [
     { num: '01', name: 'Cocinas', where: 'Edificio SDR, CABA', img: '/images/proyectos/edificio-sdr/01.jpg', tone: 'arena',
       pins: [
-        { x: 82, y: 45, code: 'M-01', mat: 'Hormigón visto', why: 'El techo y la columna quedan en hormigón a la vista, como estructura real del edificio, sin revestir.', want: 'Una cocina que no escondiera la arquitectura.' },
-        { x: 32, y: 78, code: 'M-02', mat: 'Bajo mesada en negro mate', why: 'El mobiliario oscuro contrasta con el hormigón claro y no compite visualmente con la estructura.', want: 'Contraste sin recargar el ambiente.' }
+        { x: 82, y: 45, code: 'M-01', mat: 'Columna y cielorraso en hormigón visto', why: 'Es la estructura real del edificio: la columna cilíndrica y el techo quedan tal cual salieron del encofrado, sin placa ni pintura encima.', want: 'Que la cocina no escondiera la arquitectura detrás de un revestimiento genérico.' },
+        { x: 32, y: 78, code: 'M-02', mat: 'Bajo mesada corrido en negro mate', why: 'Corre en L pegado a la pared y absorbe heladera, horno y lavarropas en un solo paño, sin zócalos ni cortes a la vista.', want: 'Una cocina de línea continua, sin que se note dónde empieza cada electrodoméstico.' }
       ] },
     { num: '02', name: 'Livings', where: 'Casa Residencial, CABA', img: '/images/proyectos/casa-residencial/03.jpg', tone: 'salvia',
-      pins: [ { x: 30, y: 72, code: 'M-03', mat: 'Sofá en pana gris', why: 'Un tapizado aterciopelado suma calidez a un living de techos altos y mucha luz natural.', want: 'Un sillón cómodo para un living que se usa todos los días.' } ] },
-    { num: '03', name: 'Dormitorios', where: 'Depto Armani, CABA', img: '/images/proyectos/depto-armani/01.jpg', tone: 'arena',
-      pins: [ { x: 24, y: 58, code: 'M-04', mat: 'Cabecera tapizada', why: 'En un dormitorio de alquiler temporario, una cabecera tapizada suma confort visual sin requerir mantenimiento especial.', want: 'Un dormitorio que se sintiera prolijo, sin perder calidez.' } ] },
+      pins: [ { x: 30, y: 72, code: 'M-03', mat: 'Sofá modular en pana gris', why: 'El chaise longue se extiende hacia el living contiguo y multiplica los lugares para sentarse sin sumar otro mueble.', want: 'Un living que recibiera gente todos los días, no un showroom.' } ] },
+    { num: '03', name: 'Dormitorios', where: 'Depto Armani, CABA', img: '/images/proyectos/depto-armani/05.jpg', tone: 'arena',
+      pins: [ { x: 24, y: 58, code: 'M-04', mat: 'Cabecera capitoné en terciopelo', why: 'Las canaletas verticales texturizan la pared principal del dormitorio sin necesidad de un cuadro o un papel.', want: 'Un dormitorio con un gesto de diseño, aunque sea para alquiler temporario.' } ] },
     { num: '04', name: 'Comercial', where: 'Oficinas Container, CABA', img: '/images/proyectos/oficinas-container/01.jpg', tone: 'salvia',
       pins: [
-        { x: 48, y: 68, code: 'M-06', mat: 'Escritorio en melamina símil madera', why: 'Resiste el uso diario de una oficina y mantiene la calidez visual sin el costo de la madera maciza.', want: 'Puestos de trabajo durables y prolijos.' },
-        { x: 80, y: 85, code: 'M-07', mat: 'Piso símil cemento', why: 'Un piso de bajo mantenimiento que le da una base neutra y pareja a todo el módulo.', want: 'Un espacio que se sintiera ordenado de punta a punta.' }
+        { x: 48, y: 68, code: 'M-06', mat: 'Escritorios enfrentados con pasacables', why: 'Cada puesto tiene su paso de cables integrado en la mesada, para que no quede ni un cable suelto sobre el escritorio.', want: 'Oficinas prolijas desde el primer día de uso.' },
+        { x: 80, y: 85, code: 'M-07', mat: 'Piso vinílico símil cemento', why: 'Se instala en seco sobre el piso del contenedor y no exige un contrapiso nuevo ni tiempos de secado.', want: 'Terminar rápido sin resignar estética.' }
       ] }
   ];
   const TONE_BG = { arena: '#E4D9C5', salvia: '#838E6E', profundo: '#2F3828', crema: '#F4EFE4' };
@@ -106,14 +106,14 @@
     return { n, t: `Pieza ${n}`, img: `/images/artefactos/pieza-${n}.jpeg` };
   });
 
-  // TODO: reemplazar por los reels/posts reales (foto o video de portada + link al posteo) cuando Patricia los pase.
+  // TODO: cuando Patricia tenga las fotos/portadas reales de cada reel, reemplazar el fondo de color por esas imágenes.
   const INSTAGRAM = [
-    { caption: 'Luz de la tarde', tone: 'salvia', url: 'https://instagram.com/casapatt.interiorismo' },
-    { caption: 'Detalle roble', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' },
-    { caption: 'Obra Colegiales', tone: 'profundo', url: 'https://instagram.com/casapatt.interiorismo' },
-    { caption: 'Antes y después', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' },
-    { caption: 'Styling PH', tone: 'salvia', url: 'https://instagram.com/casapatt.interiorismo' },
-    { caption: 'Materiales', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' }
+    { caption: 'Toda gran idea', tone: 'salvia', url: 'https://www.instagram.com/p/Dgc0gNdtFkm/' },
+    { caption: 'Antes y después', tone: 'arena', url: 'https://www.instagram.com/reel/DeuzZb4xloO/' },
+    { caption: 'Local comercial', tone: 'profundo', url: 'https://www.instagram.com/reel/DgiaQLGR04r/' },
+    { caption: 'Proyecto integral', tone: 'arena', url: 'https://www.instagram.com/reel/DZgHw0hxvWB/' },
+    { caption: 'Materiales a la vista', tone: 'salvia', url: 'https://www.instagram.com/p/DcOsuuqRXTE/' },
+    { caption: 'Su propia identidad', tone: 'arena', url: 'https://www.instagram.com/p/DcOsJnZRrP6/' }
   ];
 
   // TODO: confirmar con Patricia zona/m² exactos de estos dos proyectos.
