@@ -301,10 +301,11 @@
   }
 
   function recorridoHtml(p) {
-    const imgs = (p.recorrido && p.recorrido.length ? p.recorrido : [null, null, null]);
+    const fallback = p.imgs && p.imgs.length ? p.imgs.slice(-3) : [];
+    const imgs = (p.recorrido && p.recorrido.length ? p.recorrido : fallback);
     const frame = (src, i) => src
-      ? `<img src="${src}" alt="Dormitorio, foto ${i + 1} del recorrido" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">`
-      : `<span style="font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(47,56,40,.5); padding:0 20px; text-align:center;">Foto del dormitorio ${i + 1}</span>`;
+      ? `<img src="${src}" alt="${esc(p.t)}, foto ${i + 1} del recorrido" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">`
+      : `<span style="font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(47,56,40,.5); padding:0 20px; text-align:center;">Foto ${i + 1} del recorrido</span>`;
     if (reduce) {
       return `
       <div style="margin-bottom:clamp(56px,8vw,96px);">
