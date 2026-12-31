@@ -11,19 +11,19 @@
   const FRASE = 'Cada espacio ya tiene una historia. Mi trabajo es escucharla, medirla y convertirla en un lugar donde quieras quedarte.';
 
   const SPACES = [
-    { num: '01', name: 'Cocinas', where: 'Casa Lucía, Palermo', img: '/images/espacios/cocinas.webp', tone: 'arena',
+    { num: '01', name: 'Cocinas', where: 'Edificio SDR, CABA', img: '/images/proyectos/edificio-sdr/01.jpg', tone: 'arena',
       pins: [
-        { x: 62, y: 58, code: 'M-01', mat: 'Roble natural', why: 'En este espacio interior, aporta calidez visual y guía la mirada hacia la isla sin competir con la piedra del mesada.', want: 'Una carpintería a medida que acompaña la luz de la mañana.' },
-        { x: 30, y: 72, code: 'M-02', mat: 'Cal en pasta', why: 'Un revestimiento transpirable para muros interiores: suaviza la luz del mediodía y envejece sin fisurarse.', want: 'Calidez de fondo en una cocina que mira al patio.' }
+        { x: 82, y: 45, code: 'M-01', mat: 'Hormigón visto', why: 'El techo y la columna quedan en hormigón a la vista, como estructura real del edificio, sin revestir.', want: 'Una cocina que no escondiera la arquitectura.' },
+        { x: 32, y: 78, code: 'M-02', mat: 'Bajo mesada en negro mate', why: 'El mobiliario oscuro contrasta con el hormigón claro y no compite visualmente con la estructura.', want: 'Contraste sin recargar el ambiente.' }
       ] },
-    { num: '02', name: 'Livings', where: 'Casa Lucía, Palermo', img: '/images/espacios/livings.webp', tone: 'salvia',
-      pins: [ { x: 45, y: 80, code: 'M-03', mat: 'Pinotea recuperada', why: 'Es la madera original de la casa de 1930: en este living interior le da memoria al piso sin perder calidez bajo los pies.', want: 'Un piso con historia, no uno nuevo.' } ] },
-    { num: '03', name: 'Dormitorios', where: 'Casa Lucía, Palermo', img: '/images/espacios/dormitorios.webp', tone: 'arena',
-      pins: [ { x: 55, y: 65, code: 'M-04', mat: 'Lino crudo', why: 'En un dormitorio interior, filtra la luz de la tarde sin oscurecer el cuarto y suma textura sin sumar color.', want: 'Un ambiente silencioso, con pocas líneas.' } ] },
-    { num: '04', name: 'Comercial', where: 'Local comercial, CABA', img: '/images/espacios/comercial.jpg', tone: 'salvia',
+    { num: '02', name: 'Livings', where: 'Casa Residencial, CABA', img: '/images/proyectos/casa-residencial/03.jpg', tone: 'salvia',
+      pins: [ { x: 30, y: 72, code: 'M-03', mat: 'Sofá en pana gris', why: 'Un tapizado aterciopelado suma calidez a un living de techos altos y mucha luz natural.', want: 'Un sillón cómodo para un living que se usa todos los días.' } ] },
+    { num: '03', name: 'Dormitorios', where: 'Depto Armani, CABA', img: '/images/proyectos/depto-armani/01.jpg', tone: 'arena',
+      pins: [ { x: 24, y: 58, code: 'M-04', mat: 'Cabecera tapizada', why: 'En un dormitorio de alquiler temporario, una cabecera tapizada suma confort visual sin requerir mantenimiento especial.', want: 'Un dormitorio que se sintiera prolijo, sin perder calidez.' } ] },
+    { num: '04', name: 'Comercial', where: 'Oficinas Container, CABA', img: '/images/proyectos/oficinas-container/01.jpg', tone: 'salvia',
       pins: [
-        { x: 24, y: 60, code: 'M-06', mat: 'Paraíso macizo', why: 'En este local interior, arma estanterías livianas que se reparan con un lijado en vez de reemplazarse.', want: 'Mobiliario que siga lindo en diez años.' },
-        { x: 70, y: 40, code: 'M-07', mat: 'Metal pintado negro', why: 'Da estructura al diseño interior del local sin pesar visualmente sobre la madera clara.', want: 'Un espacio que se sintiera abierto y ordenado.' }
+        { x: 48, y: 68, code: 'M-06', mat: 'Escritorio en melamina símil madera', why: 'Resiste el uso diario de una oficina y mantiene la calidez visual sin el costo de la madera maciza.', want: 'Puestos de trabajo durables y prolijos.' },
+        { x: 80, y: 85, code: 'M-07', mat: 'Piso símil cemento', why: 'Un piso de bajo mantenimiento que le da una base neutra y pareja a todo el módulo.', want: 'Un espacio que se sintiera ordenado de punta a punta.' }
       ] }
   ];
   const TONE_BG = { arena: '#E4D9C5', salvia: '#838E6E', profundo: '#2F3828', crema: '#F4EFE4' };
@@ -111,9 +111,10 @@
     { img: '/images/proyectos/casa-residencial/01.jpg', caption: 'Casa Residencial', url: 'https://instagram.com/casapatt.interiorismo' }
   ];
 
+  // TODO: confirmar con Patricia zona/m² exactos de estos dos proyectos.
   const BA = [
-    { label: 'Casa Lucía', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros, convertida en una casa luminosa con el patio integrado al comedor.', before: '/images/antes/casa-lucia-antes.jpg', after: '/images/antes/casa-lucia-despues.jpg' },
-    { label: 'Depto Colegiales', zona: 'Colegiales, CABA', m2: 68, note: 'Cocina cerrada y living chico, transformados en un ambiente integrado con isla que también es escritorio.', before: '/images/antes/colegiales-antes.jpeg', after: '/images/antes/colegiales-despues.jpg' }
+    { label: 'Habitación adolescente', zona: 'CABA', m2: 16, note: 'Un cuarto en obra, con paredes sin terminar, se convirtió en un dormitorio con cabecera tapizada y acolchado a cuadros.', before: '/images/antes/habitacion-antes.jpg', after: '/images/antes/habitacion-despues.jpg' },
+    { label: 'Oficina Container', zona: 'CABA', m2: 45, note: 'Un módulo recién entregado, todavía con los electrodomésticos en caja, pasó a ser una oficina con escritorios y puestos de trabajo listos para usar.', before: '/images/proyectos/oficinas-container/04.jpg', after: '/images/proyectos/oficinas-container/01.jpg' }
   ];
 
   const STEPS = [
@@ -277,9 +278,9 @@
 
   function specialtiesHtml() {
     return SPECIALTIES.map((s, i) => `
-      <a href="${wa('Hola Patricia, vi tu web y me interesa ' + s.t + '.')}" target="_blank" rel="noopener" style="width:clamp(240px,28vw,360px); text-align:left; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column;">
+      <a href="${wa('Hola Patricia, vi tu web y me interesa ' + s.t + '.')}" target="_blank" rel="noopener" style="width:clamp(240px,28vw,360px); text-align:left; flex-shrink:0; display:flex; flex-direction:column;">
         <div style="position:relative; aspect-ratio:4/5; max-height:52vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
-          <img src="${s.img}" alt="${esc(s.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+          <img src="${s.img}" alt="${esc(s.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
         </div>
         <div style="margin-top:20px;">
           <span style="font-family:var(--serif); font-size:clamp(24px,2.4vw,32px); line-height:1.1;">${esc(s.t)}</span>
@@ -622,9 +623,9 @@ ${mobileMenuHtml()}
     <div data-reveal style="padding:0 clamp(20px,5vw,72px); margin-bottom:clamp(32px,4vw,44px);">
       <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.05;">Asesorías, <em>interiorismo</em> y deco styling.</h2>
     </div>
-    <div class="cp-no-scrollbar" style="overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scroll-padding-left:clamp(20px,5vw,72px);">
-      <div style="display:flex; width:max-content; gap:clamp(20px,3vw,32px); padding:0 clamp(20px,5vw,72px);">
-        ${specialtiesHtml()}
+    <div style="overflow:hidden;">
+      <div class="cp-marquee-track" style="display:flex; width:max-content; gap:clamp(20px,3vw,32px); padding:0 clamp(20px,5vw,72px);">
+        ${specialtiesHtml()}${specialtiesHtml()}
       </div>
     </div>
   </section>
@@ -663,8 +664,8 @@ ${mobileMenuHtml()}
       </div>
     </div>
     <div id="cp-ba-slider" role="slider" aria-label="Comparar antes y después" aria-valuenow="${Math.round(baPos)}" aria-valuemin="0" aria-valuemax="100" tabindex="0" style="position:relative; width:100%; aspect-ratio:16/10; max-height:640px; border-radius:var(--radius); overflow:hidden; touch-action:none; cursor:ew-resize;">
-      <img src="${BA[baActive].before}" alt="Antes: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-      <div style="position:absolute; inset:0; clip-path:inset(0 ${100 - baPos}% 0 0);"><img src="${BA[baActive].after}" alt="Después: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></div>
+      <img src="${BA[baActive].after}" alt="Después: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute; inset:0; clip-path:inset(0 ${100 - baPos}% 0 0);"><img src="${BA[baActive].before}" alt="Antes: ${esc(BA[baActive].label)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></div>
       <span style="position:absolute; left:16px; top:16px; padding:6px 12px; border-radius:999px; background:rgba(47,56,40,.6); color:#F4EFE4; font-size:12px; letter-spacing:.14em; text-transform:uppercase;">Antes</span>
       <span style="position:absolute; right:16px; top:16px; padding:6px 12px; border-radius:999px; background:rgba(47,56,40,.6); color:#F4EFE4; font-size:12px; letter-spacing:.14em; text-transform:uppercase;">Después</span>
       <div style="position:absolute; top:0; bottom:0; left:${baPos}%; width:2px; background:#F4EFE4; transform:translateX(-1px);"></div>

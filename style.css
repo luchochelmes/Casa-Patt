@@ -44,6 +44,11 @@ img,video{max-width:100%;display:block}
   .cp-ig-card:hover img{transform:scale(1.06)}
   .cp-ig-card:hover .cp-ig-overlay{opacity:1}
 }
+@keyframes cp-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cp-marquee-track{animation:cp-marquee-scroll 34s linear infinite}
+@media (hover:hover) and (pointer:fine){
+  .cp-marquee-track:hover{animation-play-state:paused}
+}
 .cp-proj-card:hover .cp-proj-text{transform:translateY(0)}
 @media (hover:none){
   .cp-proj-overlay{opacity:1}
