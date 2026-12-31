@@ -101,14 +101,14 @@
     return { n, t: `Pieza ${n}`, img: `/images/artefactos/pieza-${n}.jpeg` };
   });
 
-  // TODO: reemplazar por las fotos y links reales de los posts cuando Patricia los pase.
+  // TODO: reemplazar por los reels/posts reales (foto o video de portada + link al posteo) cuando Patricia los pase.
   const INSTAGRAM = [
-    { img: '/images/proyectos/edificio-sdr/01.jpg', caption: 'Cocina de Edificio SDR', url: 'https://instagram.com/casapatt.interiorismo' },
-    { img: '/images/proyectos/deptos-lumiere/01.jpg', caption: 'Rooftop de Deptos Lumiere', url: 'https://instagram.com/casapatt.interiorismo' },
-    { img: '/images/espacios/cocinas.webp', caption: 'Detalle de cocina', url: 'https://instagram.com/casapatt.interiorismo' },
-    { img: '/images/proyectos/sum-industrial/01.jpg', caption: 'SUM Industrial', url: 'https://instagram.com/casapatt.interiorismo' },
-    { img: '/images/espacios/dormitorios.webp', caption: 'Detalle de dormitorio', url: 'https://instagram.com/casapatt.interiorismo' },
-    { img: '/images/proyectos/casa-residencial/01.jpg', caption: 'Casa Residencial', url: 'https://instagram.com/casapatt.interiorismo' }
+    { caption: 'Luz de la tarde', tone: 'salvia', url: 'https://instagram.com/casapatt.interiorismo' },
+    { caption: 'Detalle roble', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' },
+    { caption: 'Obra Colegiales', tone: 'profundo', url: 'https://instagram.com/casapatt.interiorismo' },
+    { caption: 'Antes y después', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' },
+    { caption: 'Styling PH', tone: 'salvia', url: 'https://instagram.com/casapatt.interiorismo' },
+    { caption: 'Materiales', tone: 'arena', url: 'https://instagram.com/casapatt.interiorismo' }
   ];
 
   // TODO: confirmar con Patricia zona/m² exactos de estos dos proyectos.
@@ -228,7 +228,7 @@
       <img src="${tile.img}" alt="${esc(tile.name)}, ${esc(tile.where)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:filter .4s;">
       <span style="position:absolute; left:14px; top:14px; padding:6px 12px; border-radius:999px; background:rgba(244,239,228,.88); font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;">${esc(tile.name)} · ${esc(tile.where)}</span>
       ${pinsHtml(tile, ti)}
-      ${fichaHtml(tile, ti)}
+      <div data-ficha-slot="${ti}">${fichaHtml(tile, ti)}</div>
     </div>`;
   }
 
@@ -253,7 +253,7 @@
   function featuredHtml() {
     return PROJECTS.map((p, i) => `
       <button data-project-card="${i}" style="width:clamp(250px,26vw,380px); text-align:left; scroll-snap-align:start; flex-shrink:0; cursor:pointer; display:flex; flex-direction:column;">
-        <div style="position:relative; aspect-ratio:4/5; max-height:56vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
+        <div style="position:relative; width:100%; height:0; padding-top:125%; max-height:56vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
           <img src="${p.img}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:20px; min-height:clamp(70px,9vw,88px);">
@@ -265,8 +265,8 @@
         </div>
       </button>`).join('') + `
       <button data-view-all-projects style="width:clamp(250px,26vw,380px); text-align:left; scroll-snap-align:start; flex-shrink:0; cursor:pointer; display:flex; flex-direction:column;">
-        <div style="position:relative; aspect-ratio:4/5; max-height:56vh; border-radius:var(--radius); overflow:hidden; border:1px solid rgba(244,239,228,.4); display:flex; align-items:center; justify-content:center;">
-          <span style="font-family:var(--serif); font-size:clamp(22px,2.2vw,30px); line-height:1.2; max-width:14ch; text-align:center; padding:0 16px;">Ver todos <em>mis proyectos</em></span>
+        <div style="position:relative; width:100%; height:0; padding-top:125%; max-height:56vh; border-radius:var(--radius); overflow:hidden; border:1px solid rgba(244,239,228,.4);">
+          <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:clamp(22px,2.2vw,30px); line-height:1.2; text-align:center; padding:0 24px;">Ver todos <em>mis proyectos</em></span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:20px; min-height:clamp(70px,9vw,88px);">
           <div style="display:flex; justify-content:flex-end;">
@@ -277,25 +277,21 @@
   }
 
   function specialtiesHtml() {
-    return SPECIALTIES.map((s, i) => `
-      <a href="${wa('Hola Patricia, vi tu web y me interesa ' + s.t + '.')}" target="_blank" rel="noopener" style="width:clamp(240px,28vw,360px); text-align:left; flex-shrink:0; display:flex; flex-direction:column;">
-        <div style="position:relative; aspect-ratio:4/5; max-height:52vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
-          <img src="${s.img}" alt="${esc(s.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-        </div>
-        <div style="margin-top:20px;">
-          <span style="font-family:var(--serif); font-size:clamp(24px,2.4vw,32px); line-height:1.1;">${esc(s.t)}</span>
-          <p style="margin:8px 0 0; max-width:36ch; font-size:14px; line-height:1.55; opacity:.78;">${esc(s.d)}</p>
-        </div>
+    return SPECIALTIES.map((s) => `
+      <a href="${wa('Hola Patricia, vi tu web y me interesa ' + s.t + '.')}" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:clamp(20px,3vw,32px); flex-shrink:0;">
+        <span style="font-family:var(--serif); font-weight:400; font-size:clamp(36px,6vw,80px); line-height:1; white-space:nowrap;">${esc(s.t)}</span>
+        <span aria-hidden="true" style="font-size:clamp(20px,2.4vw,32px); opacity:.4;">✦</span>
       </a>`).join('');
   }
 
   function instagramHtml() {
     return INSTAGRAM.map((p, i) => `
-      <a class="cp-ig-card" data-reveal style="transition-delay:${(i % 3) * .08}s; position:relative; aspect-ratio:1/1; border-radius:var(--radius); overflow:hidden; display:block;" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram: ${esc(p.caption)}">
-        <img src="${p.img}" alt="${esc(p.caption)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-        <div class="cp-ig-overlay" style="position:absolute; inset:0; background:rgba(47,56,40,.55); display:flex; align-items:center; justify-content:center; opacity:0;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4EFE4" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="#F4EFE4" stroke="none"/></svg>
+      <a class="cp-ig-card" data-reveal style="transition-delay:${(i % 4) * .07}s; position:relative; width:clamp(150px,19vw,220px); flex-shrink:0; scroll-snap-align:start; aspect-ratio:3/4.4; border-radius:999px 999px 14px 14px; overflow:hidden; display:block; background:${TONE_BG[p.tone]};" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver reel en Instagram: ${esc(p.caption)}">
+        ${p.tone === 'arena' ? `<div style="position:absolute; inset:0; background-image:repeating-linear-gradient(135deg, rgba(47,56,40,.07) 0 2px, transparent 2px 11px);"></div>` : ''}
+        <div class="cp-ig-overlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+          <span style="width:52px; height:52px; border-radius:50%; background:rgba(244,239,228,.28); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(244,239,228,.5); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; letter-spacing:.1em; color:${TONE_FG[p.tone]};">PLAY</span>
         </div>
+        <p style="position:absolute; left:16px; bottom:16px; right:16px; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:${TONE_FG[p.tone]}; opacity:.85;">Reel · ${esc(p.caption)}</p>
       </a>`).join('');
   }
 
@@ -757,15 +753,17 @@ ${mobileMenuHtml()}
   </section>
 
   <!-- INSTAGRAM -->
-  <section data-sec="instagram" style="padding:var(--section-pad) clamp(20px,5vw,72px);">
-    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:32px;">
+  <section data-sec="instagram" style="padding:var(--section-pad) 0;">
+    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; padding:0 clamp(20px,5vw,72px); margin-bottom:32px;">
       <div>
         <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.05;">En <em>Instagram.</em></h2>
       </div>
       <a href="https://instagram.com/casapatt.interiorismo" target="_blank" rel="noopener" style="font-size:14px; font-weight:500;">@casapatt.interiorismo →</a>
     </div>
-    <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(6,1fr)'}; gap:clamp(10px,1.4vw,16px);">
-      ${instagramHtml()}
+    <div class="cp-no-scrollbar" style="overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scroll-padding-left:clamp(20px,5vw,72px);">
+      <div style="display:flex; width:max-content; gap:clamp(12px,1.6vw,18px); padding:0 clamp(20px,5vw,72px);">
+        ${instagramHtml()}
+      </div>
     </div>
   </section>
 
@@ -867,6 +865,32 @@ ${projectModalHtml()}`;
     });
   }
 
+  function updateFicha() {
+    root.querySelectorAll('.cp-pin').forEach(btn => {
+      const ti = +btn.getAttribute('data-tile'), pi = +btn.getAttribute('data-pin');
+      const open = activeTile === ti && activePin === pi;
+      const dot = btn.querySelector('.cp-pin-dot');
+      if (dot) dot.style.background = open ? '#2F3828' : '#838E6E';
+    });
+    root.querySelectorAll('[data-ficha-slot]').forEach(slot => {
+      const ti = +slot.getAttribute('data-ficha-slot');
+      slot.innerHTML = fichaHtml(SPACES[ti], ti);
+    });
+    wireFicha();
+  }
+  function wireFicha() {
+    root.querySelectorAll('[data-close-ficha]').forEach(btn => btn.addEventListener('click', () => { activeTile = null; activePin = null; updateFicha(); }));
+    if (mobile && activeTile !== null) {
+      const openTileBox = root.querySelector(`[data-tile-box="${activeTile}"]`);
+      if (openTileBox) {
+        const tileIo = new IntersectionObserver((entries) => {
+          entries.forEach(entry => { if (!entry.isIntersecting) { activeTile = null; activePin = null; updateFicha(); tileIo.disconnect(); } });
+        }, { threshold: 0 });
+        tileIo.observe(openTileBox);
+      }
+    }
+  }
+
   function wire() {
     root.querySelectorAll('[data-tile-box]').forEach(box => {
       const ti = +box.getAttribute('data-tile-box');
@@ -874,7 +898,7 @@ ${projectModalHtml()}`;
         box.addEventListener('mouseenter', () => { box.querySelector('img').style.filter = 'brightness(.85)'; });
         box.addEventListener('mouseleave', () => {
           box.querySelector('img').style.filter = 'none';
-          if (activeTile === ti) { activeTile = null; activePin = null; render(); }
+          if (activeTile === ti) { activeTile = null; activePin = null; updateFicha(); }
         });
       }
     });
@@ -883,29 +907,20 @@ ${projectModalHtml()}`;
       if (!mobile) {
         btn.addEventListener('mouseenter', () => {
           if (activeTile === ti && activePin === pi) return;
-          activeTile = ti; activePin = pi; render();
+          activeTile = ti; activePin = pi; updateFicha();
         });
         btn.addEventListener('mouseleave', () => {
-          if (activeTile === ti && activePin === pi) { activeTile = null; activePin = null; render(); }
+          if (activeTile === ti && activePin === pi) { activeTile = null; activePin = null; updateFicha(); }
         });
       } else {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           if (activeTile === ti && activePin === pi) { activeTile = null; activePin = null; } else { activeTile = ti; activePin = pi; }
-          render();
+          updateFicha();
         });
       }
     });
-    root.querySelectorAll('[data-close-ficha]').forEach(btn => btn.addEventListener('click', () => { activeTile = null; activePin = null; render(); }));
-    if (mobile && activeTile !== null) {
-      const openTileBox = root.querySelector(`[data-tile-box="${activeTile}"]`);
-      if (openTileBox) {
-        const tileIo = new IntersectionObserver((entries) => {
-          entries.forEach(entry => { if (!entry.isIntersecting) { activeTile = null; activePin = null; render(); } });
-        }, { threshold: 0 });
-        tileIo.observe(openTileBox);
-      }
-    }
+    wireFicha();
 
     root.querySelectorAll('.cp-svc-toggle').forEach(btn => btn.addEventListener('click', () => {
       svcHome = +btn.getAttribute('data-i');
@@ -1211,7 +1226,7 @@ ${projectModalHtml()}`;
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (menuOpen) { closeMenu(); }
-    else if (activeTile !== null) { activeTile = null; activePin = null; render(); }
+    else if (activeTile !== null) { activeTile = null; activePin = null; updateFicha(); }
     else if (openProject !== null) {
       openProject = null; render();
       if (openScreen === 'proyectos') history.pushState({ scrollY: screenScrollTop }, '', '/proyectos');

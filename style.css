@@ -39,7 +39,7 @@ img,video{max-width:100%;display:block}
   .cp-virtual-card:hover .cp-virtual-num{background:var(--ink);color:var(--crema);transform:scale(1.08)}
 }
 .cp-ig-card img{transition:transform .5s var(--ease)}
-.cp-ig-overlay{transition:opacity .35s var(--ease)}
+.cp-ig-overlay{opacity:0; transition:opacity .35s var(--ease)}
 @media (hover:hover) and (pointer:fine){
   .cp-ig-card:hover img{transform:scale(1.06)}
   .cp-ig-card:hover .cp-ig-overlay{opacity:1}
