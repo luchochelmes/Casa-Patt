@@ -7,6 +7,10 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mobile = window.innerWidth < 760;
 
+  const heroIsMobile = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+  const HERO_VIDEO = heroIsMobile ? '/videos/hero-mobile.mp4' : '/videos/hero-1080.mp4';
+  const HERO_POSTER = heroIsMobile ? '/videos/hero-mobile.jpg' : '/videos/hero-1080.jpg';
+
   /* ===================== DATA ===================== */
   const FRASE = 'Cada espacio ya tiene una historia. Mi trabajo es escucharla, medirla y convertirla en un lugar donde quieras quedarte.';
 
@@ -589,7 +593,7 @@ ${mobileMenuHtml()}
       <span style="white-space:nowrap;">Buenos Aires — Todo el país</span>
     </div>
     <div id="cp-hero-vid" style="position:absolute; left:50%; top:50%; width:min(86vw,760px); aspect-ratio:0.5526; transform:translate(-50%,-50%); border-radius:8px; overflow:hidden; transition:width 1.1s var(--ease-sharp), height 1.1s var(--ease-sharp), border-radius 1.1s var(--ease-sharp); z-index:1;">
-      <video autoplay muted loop playsinline preload="auto" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"><source src="/videos/hero.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="auto" poster="${HERO_POSTER}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"><source src="${HERO_VIDEO}" type="video/mp4"></video>
       <div style="position:absolute; inset:0; background:rgba(47,56,40,.38);"></div>
     </div>
     <div style="position:relative; z-index:2; display:flex; flex-direction:column; gap:28px;">
