@@ -6,6 +6,7 @@
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mobile = window.innerWidth < 760;
+  const introPlaying = !!document.getElementById('cp-intro');
 
   const heroIsMobile = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
   const HERO_VIDEO = heroIsMobile ? '/videos/hero-mobile.mp4' : '/videos/hero-1080.mp4';
@@ -525,7 +526,7 @@
         <line x1="0" y1="18" x2="310" y2="18" stroke="#F4EFE4" stroke-width="1" opacity=".3"/>
         ${rows.map((r,ri)=>`<text x="0" y="${46+ri*32}" fill="#F4EFE4" font-family="Schibsted Grotesk" font-size="10" font-weight="500" letter-spacing=".5">${r}</text><rect x="150" y="${36+ri*32}" width="${(bars[ri][1]-bars[ri][0])*20}" height="14" rx="3" fill="${ri%2?'#838E6E':'#F4EFE4'}" opacity="${ri%2?1:.85}" transform="translate(${bars[ri][0]*20},0)"/><line x1="0" y1="${56+ri*32}" x2="310" y2="${56+ri*32}" stroke="#F4EFE4" stroke-width="1" opacity=".12"/>`).join('')}
       </svg>`; }
-    return `<img src="/images/espacios/livings.webp" alt="Ambiente terminado" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">`;
+    return `<img src="/images/proyectos/casa-residencial/03.jpg" alt="Ambiente terminado" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">`;
   }
 
   function chipsMsg() {
@@ -620,9 +621,6 @@ ${mobileMenuHtml()}
 
   <!-- ESPECIALIDADES -->
   <section data-sec="especialidades" style="background:var(--arena); padding:var(--section-pad) 0;">
-    <div data-reveal style="padding:0 clamp(20px,5vw,72px); margin-bottom:clamp(32px,4vw,44px);">
-      <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.05;">Asesorías, <em>interiorismo</em> y deco styling.</h2>
-    </div>
     <div style="overflow:hidden;">
       <div class="cp-marquee-track" style="display:flex; width:max-content; gap:clamp(20px,3vw,32px); padding:0 clamp(20px,5vw,72px);">
         ${specialtiesHtml()}${specialtiesHtml()}
@@ -857,15 +855,63 @@ ${projectModalHtml()}`;
     root.innerHTML = page();
     wire();
     requestAnimationFrame(() => {
-      if (!reduce) {
-        const vid = document.getElementById('cp-hero-vid');
-        if (vid) { vid.style.width = '100%'; vid.style.height = '100vh'; vid.style.borderRadius = '0'; vid.style.left = '0'; vid.style.top = '0'; vid.style.transform = 'none'; }
-        setTimeout(() => { const t = document.getElementById('cp-hero-txt'); if (t) { t.style.opacity = '1'; t.style.transform = 'none'; } }, 900);
-      } else {
-        const vid = document.getElementById('cp-hero-vid');
-        if (vid) { vid.style.width = '100%'; vid.style.height = '100vh'; vid.style.borderRadius = '0'; vid.style.left = '0'; vid.style.top = '0'; vid.style.transform = 'none'; }
-        const t = document.getElementById('cp-hero-txt'); if (t) { t.style.opacity = '1'; t.style.transform = 'none'; }
+      const vid = document.getElementById('cp-hero-vid');
+      if (vid) { vid.style.width = '100%'; vid.style.height = '100vh'; vid.style.borderRadius = '0'; vid.style.left = '0'; vid.style.top = '0'; vid.style.transform = 'none'; }
+      if (!introPlaying) {
+        const fireTxt = () => { const t = document.getElementById('cp-hero-txt'); if (t) { t.style.opacity = '1'; t.style.transform = 'none'; } };
+        if (reduce) fireTxt(); else setTimeout(fireTxt, 900);
       }
+    });
+  }
+
+  function runIntro() {
+    const intro = document.getElementById('cp-intro');
+    if (!intro) return;
+    document.body.style.overflow = 'hidden';
+    let finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      window.removeEventListener('click', skipNow, true);
+      window.removeEventListener('touchstart', skipNow, true);
+      window.removeEventListener('wheel', skipNow, true);
+      window.removeEventListener('keydown', skipNow, true);
+      document.body.style.overflow = '';
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      const t = document.getElementById('cp-hero-txt');
+      if (t) { t.style.opacity = '1'; t.style.transform = 'none'; }
+    }
+    function skipNow(e) {
+      if (e && e.type === 'keydown' && e.key !== 'Escape') return;
+      finish();
+    }
+    window.addEventListener('click', skipNow, true);
+    window.addEventListener('touchstart', skipNow, true);
+    window.addEventListener('wheel', skipNow, true);
+    window.addEventListener('keydown', skipNow, true);
+
+    requestAnimationFrame(() => intro.classList.add('cp-intro-draw'));
+    setTimeout(() => { if (!finished) intro.classList.add('cp-intro-light'); }, 2000);
+
+    const video = document.querySelector('#cp-hero-vid video');
+    const videoReady = new Promise((res) => {
+      if (!video || video.readyState >= 3) return res();
+      video.addEventListener('canplay', res, { once: true });
+    });
+    const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    const gate = Promise.race([
+      Promise.all([videoReady, fontsReady]),
+      new Promise((res) => setTimeout(res, 4000))
+    ]);
+    const minSequence = new Promise((res) => setTimeout(res, 2500));
+    let gateResolved = false;
+    gate.then(() => { gateResolved = true; });
+    setTimeout(() => { if (!gateResolved && !finished) intro.classList.add('cp-intro-waiting'); }, 2500);
+    Promise.all([gate, minSequence]).then(() => {
+      if (finished) return;
+      intro.classList.remove('cp-intro-waiting');
+      requestAnimationFrame(() => intro.classList.add('cp-intro-grow'));
+      setTimeout(finish, 1100);
     });
   }
 
@@ -1249,4 +1295,5 @@ ${projectModalHtml()}`;
   });
 
   syncFromLocation();
+  if (introPlaying) runIntro();
 })();

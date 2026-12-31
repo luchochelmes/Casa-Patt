@@ -15,10 +15,94 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
+<style>
+#cp-intro{position:fixed;inset:0;z-index:9999;background:#2F3828;display:flex;align-items:center;justify-content:center;opacity:1}
+#cp-intro-frame{position:relative;width:34vw;max-width:900px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;transition:width 1.1s var(--ease-sharp,cubic-bezier(.65,0,.35,1)),height 1.1s var(--ease-sharp,cubic-bezier(.65,0,.35,1)),border-radius 1.1s var(--ease-sharp,cubic-bezier(.65,0,.35,1))}
+.cp-intro-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cp-intro-svg.is-mobile{display:none}
+@media (max-width:768px) and (orientation:portrait){
+  #cp-intro-frame{width:50vw;aspect-ratio:9/16}
+  .cp-intro-svg.is-desktop{display:none}
+  .cp-intro-svg.is-mobile{display:block}
+}
+.cp-intro-line{fill:none;stroke:#F4EFE4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease}
+.cp-intro-line.g-furn{transition-delay:.7s}
+.cp-intro-line.g-lamp{transition-delay:1.4s;transition-duration:.6s}
+#cp-intro.cp-intro-draw .cp-intro-line{stroke-dashoffset:0}
+.cp-intro-bulb{opacity:0;transition:opacity .25s ease}
+.cp-intro-bulb.big{transition-delay:.25s}
+#cp-intro.cp-intro-light .cp-intro-bulb{opacity:1}
+#cp-intro.cp-intro-waiting .cp-intro-bulb{animation:cp-intro-pulse 1.6s ease-in-out infinite}
+@keyframes cp-intro-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.cp-intro-lines{transition:opacity .6s ease}
+#cp-intro.cp-intro-grow .cp-intro-lines{opacity:0}
+#cp-intro.cp-intro-grow{opacity:0;transition:opacity 1.1s var(--ease-sharp,cubic-bezier(.65,0,.35,1))}
+#cp-intro.cp-intro-grow #cp-intro-frame{width:100vw;height:100vh;border-radius:0}
+@media (prefers-reduced-motion: reduce){ #cp-intro{display:none!important} }
+@keyframes cp-intro-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}
+#cp-intro{animation:cp-intro-fallback 0s 4.8s forwards}
+</style>
 </head>
 <body>
+<div id="cp-intro" aria-hidden="true">
+  <div id="cp-intro-frame">
+    <svg class="cp-intro-svg is-desktop" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <g class="cp-intro-lines">
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="3" d="M0,55 L1920,15"/>
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="3" d="M110,55 L80,780"/>
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="3" d="M80,780 L1920,640"/>
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="3" d="M1340,15 L1340,480"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.4" d="M170,80 C190,300 150,520 180,760"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.4" d="M260,80 C280,300 240,520 270,760"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.4" d="M350,80 C370,300 330,520 360,760"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.4" d="M740,610 L1180,610 L1180,662 L740,662 Z"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.2" d="M782,682 L782,780 M812,682 L812,780 M782,682 L812,682"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.2" d="M862,682 L862,780 M892,682 L892,780 M862,682 L892,682"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.2" d="M942,682 L942,780 M972,682 L972,780 M942,682 L972,682"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.2" d="M1022,682 L1022,780 M1052,682 L1052,780 M1022,682 L1052,682"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2.4" d="M1000,760 C1000,724 1900,700 1900,742 L1900,900 C1900,948 1000,976 1000,902 Z"/>
+        <path class="cp-intro-line g-lamp" pathLength="1" stroke-width="2.2" d="M1230,15 L1230,230"/>
+        <ellipse class="cp-intro-line g-lamp" pathLength="1" stroke-width="2.2" cx="1230" cy="292" rx="85" ry="62"/>
+        <path class="cp-intro-line g-lamp" pathLength="1" stroke-width="2.2" d="M1490,15 L1490,175"/>
+        <ellipse class="cp-intro-line g-lamp" pathLength="1" stroke-width="2.2" cx="1490" cy="292" rx="135" ry="95"/>
+        <circle class="cp-intro-bulb small" cx="1230" cy="292" r="16" fill="#F4C98A"/>
+        <circle class="cp-intro-bulb big" cx="1490" cy="300" r="24" fill="#F4C98A"/>
+      </g>
+    </svg>
+    <svg class="cp-intro-svg is-mobile" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
+      <g class="cp-intro-lines">
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="2.2" d="M0,70 L720,30"/>
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="2.2" d="M520,70 L520,520"/>
+        <path class="cp-intro-line g-arch" pathLength="1" stroke-width="2.2" d="M0,860 L720,900"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2" d="M0,620 L380,620 L380,700 L0,700"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="1.8" d="M40,720 L40,830 M70,720 L70,830 M40,720 L70,720"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="1.8" d="M140,720 L140,830 M170,720 L170,830 M140,720 L170,720"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="1.8" d="M240,720 L240,830 M270,720 L270,830 M240,720 L270,720"/>
+        <path class="cp-intro-line g-furn" pathLength="1" stroke-width="2" d="M0,880 C200,848 560,810 720,860 L720,1280 L0,1280 Z"/>
+        <path class="cp-intro-line g-lamp" pathLength="1" stroke-width="1.8" d="M390,30 L390,270"/>
+        <ellipse class="cp-intro-line g-lamp" pathLength="1" stroke-width="1.8" cx="390" cy="332" rx="90" ry="68"/>
+        <path class="cp-intro-line g-lamp" pathLength="1" stroke-width="1.8" d="M650,30 L650,190"/>
+        <ellipse class="cp-intro-line g-lamp" pathLength="1" stroke-width="1.8" cx="655" cy="340" rx="110" ry="130"/>
+        <circle class="cp-intro-bulb small" cx="390" cy="332" r="18" fill="#F4C98A"/>
+        <circle class="cp-intro-bulb big" cx="655" cy="340" r="28" fill="#F4C98A"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<script>
+(function(){
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('cpIntroSeen') === '1') {
+      var el = document.getElementById('cp-intro');
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    } else {
+      sessionStorage.setItem('cpIntroSeen', '1');
+    }
+  } catch (e) {}
+})();
+</script>
 <div id="app"></div>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>
