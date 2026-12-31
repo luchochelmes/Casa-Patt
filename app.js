@@ -36,6 +36,13 @@
     { t: 'Dirección de obra', photo: 'obra en construcción', img: '/images/servicios/direccion-de-obra.jpeg', d: 'Coordinamos gremios, proveedores y tiempos para que la obra avance sin que tengas que estar encima todos los días.' }
   ];
 
+  // TODO: confirmar con Patricia el texto y las fotos finales de estas 3 modalidades.
+  const SPECIALTIES = [
+    { t: 'Asesorías', img: '/images/servicios/asesoramiento-presencial.jpg', d: 'Una sesión puntual para resolver dudas concretas: paleta, mobiliario, distribución o iluminación.' },
+    { t: 'Interiorismo', img: '/images/servicios/diseno-de-arte.jpg', d: 'El proyecto completo de un espacio, de la idea al último detalle, con una propuesta que se sostiene en el tiempo.' },
+    { t: 'Deco Styling', img: '/images/servicios/diseno-por-ambiente.jpg', d: 'El último diez por ciento que transforma un espacio ya resuelto: objetos, textiles y la puesta en escena final.' }
+  ];
+
   // TODO: Patricia va a confirmar zona exacta, m² y bajada de texto real de cada proyecto — por ahora son estimaciones a partir de las fotos.
   const PROJECTS = [
     { n: '01', slug: 'casa-residencial', t: 'Casa Residencial', type: 'Residencial', zona: 'CABA', m2: 220, note: 'Una casa de dos plantas con mucha luz natural: livings con cerramiento vidriado al jardín y una paleta cálida en madera y cuero.', img: '/images/proyectos/casa-residencial/01.jpg',
@@ -94,6 +101,16 @@
     return { n, t: `Pieza ${n}`, img: `/images/artefactos/pieza-${n}.jpeg` };
   });
 
+  // TODO: reemplazar por las fotos y links reales de los posts cuando Patricia los pase.
+  const INSTAGRAM = [
+    { img: '/images/proyectos/edificio-sdr/01.jpg', caption: 'Cocina de Edificio SDR', url: 'https://instagram.com/casapatt.interiorismo' },
+    { img: '/images/proyectos/deptos-lumiere/01.jpg', caption: 'Rooftop de Deptos Lumiere', url: 'https://instagram.com/casapatt.interiorismo' },
+    { img: '/images/espacios/cocinas.webp', caption: 'Detalle de cocina', url: 'https://instagram.com/casapatt.interiorismo' },
+    { img: '/images/proyectos/sum-industrial/01.jpg', caption: 'SUM Industrial', url: 'https://instagram.com/casapatt.interiorismo' },
+    { img: '/images/espacios/dormitorios.webp', caption: 'Detalle de dormitorio', url: 'https://instagram.com/casapatt.interiorismo' },
+    { img: '/images/proyectos/casa-residencial/01.jpg', caption: 'Casa Residencial', url: 'https://instagram.com/casapatt.interiorismo' }
+  ];
+
   const BA = [
     { label: 'Casa Lucía', zona: 'Palermo, CABA', m2: 140, note: 'Casa chorizo de 1930 con ambientes oscuros, convertida en una casa luminosa con el patio integrado al comedor.', before: '/images/antes/casa-lucia-antes.jpg', after: '/images/antes/casa-lucia-despues.jpg' },
     { label: 'Depto Colegiales', zona: 'Colegiales, CABA', m2: 68, note: 'Cocina cerrada y living chico, transformados en un ambiente integrado con isla que también es escritorio.', before: '/images/antes/colegiales-antes.jpeg', after: '/images/antes/colegiales-despues.jpg' }
@@ -106,8 +123,8 @@
     { stage: 'Entrega', title: 'Dirige y ejecuta', badge: false, text: 'Dirección de obra hasta el último detalle, y la entrega de tu espacio.' }
   ];
 
-  const FAB_LABEL = { hero: 'Contame tu espacio', servicios: 'Quiero saber más', espacios: 'Me gusta este estilo', artefactos: 'Me interesa un artefacto', proyectos: 'Quiero algo así', antes: 'Quiero transformar el mío', metodo: '¿Cómo empezamos?', virtual: 'Quiero una asesoría virtual', sobre: 'Hablemos' };
-  const FAB_MSG = { servicios: 'Hola Patricia, vi los servicios de tu web y quiero saber más.', espacios: 'Hola Patricia, vi los espacios de tu web y me gusta ese estilo para mi casa.', artefactos: 'Hola Patricia, vi los artefactos de tu web y me interesa uno.', proyectos: 'Hola Patricia, vi tus proyectos y quiero algo así para mi espacio.', antes: 'Hola Patricia, vi tus antes y después y quiero transformar mi espacio.', metodo: 'Hola Patricia, quiero saber cómo empezamos un proyecto.', virtual: 'Hola Patricia, vivo lejos y quiero una asesoría virtual.', sobre: 'Hola Patricia, vi tu web y quiero contarte sobre mi espacio.' };
+  const FAB_LABEL = { hero: 'Contame tu espacio', servicios: 'Quiero saber más', especialidades: 'Quiero una de estas', espacios: 'Me gusta este estilo', artefactos: 'Me interesa un artefacto', proyectos: 'Quiero algo así', antes: 'Quiero transformar el mío', metodo: '¿Cómo empezamos?', virtual: 'Quiero una asesoría virtual', sobre: 'Hablemos', instagram: 'Seguime en Instagram' };
+  const FAB_MSG = { servicios: 'Hola Patricia, vi los servicios de tu web y quiero saber más.', especialidades: 'Hola Patricia, vi tu web y quiero saber más sobre tus asesorías, interiorismo y deco styling.', espacios: 'Hola Patricia, vi los espacios de tu web y me gusta ese estilo para mi casa.', artefactos: 'Hola Patricia, vi los artefactos de tu web y me interesa uno.', proyectos: 'Hola Patricia, vi tus proyectos y quiero algo así para mi espacio.', antes: 'Hola Patricia, vi tus antes y después y quiero transformar mi espacio.', metodo: 'Hola Patricia, quiero saber cómo empezamos un proyecto.', virtual: 'Hola Patricia, vivo lejos y quiero una asesoría virtual.', sobre: 'Hola Patricia, vi tu web y quiero contarte sobre mi espacio.', instagram: 'Hola Patricia, vi tu Instagram y quiero contarte sobre mi espacio.' };
 
   const NAV = [
     { sec: 'servicios', label: 'Servicios' },
@@ -256,6 +273,29 @@
           </div>
         </div>
       </button>`;
+  }
+
+  function specialtiesHtml() {
+    return SPECIALTIES.map((s, i) => `
+      <a href="${wa('Hola Patricia, vi tu web y me interesa ' + s.t + '.')}" target="_blank" rel="noopener" style="width:clamp(240px,28vw,360px); text-align:left; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column;">
+        <div style="position:relative; aspect-ratio:4/5; max-height:52vh; border-radius:var(--radius); overflow:hidden; background:${TONE_BG.arena};">
+          <img src="${s.img}" alt="${esc(s.t)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="margin-top:20px;">
+          <span style="font-family:var(--serif); font-size:clamp(24px,2.4vw,32px); line-height:1.1;">${esc(s.t)}</span>
+          <p style="margin:8px 0 0; max-width:36ch; font-size:14px; line-height:1.55; opacity:.78;">${esc(s.d)}</p>
+        </div>
+      </a>`).join('');
+  }
+
+  function instagramHtml() {
+    return INSTAGRAM.map((p, i) => `
+      <a class="cp-ig-card" data-reveal style="transition-delay:${(i % 3) * .08}s; position:relative; aspect-ratio:1/1; border-radius:var(--radius); overflow:hidden; display:block;" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram: ${esc(p.caption)}">
+        <img src="${p.img}" alt="${esc(p.caption)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        <div class="cp-ig-overlay" style="position:absolute; inset:0; background:rgba(47,56,40,.55); display:flex; align-items:center; justify-content:center; opacity:0;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4EFE4" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="#F4EFE4" stroke="none"/></svg>
+        </div>
+      </a>`).join('');
   }
 
   function recorridoHtml(p) {
@@ -577,6 +617,18 @@ ${mobileMenuHtml()}
     </div>
   </section>
 
+  <!-- ESPECIALIDADES -->
+  <section data-sec="especialidades" style="background:var(--arena); padding:var(--section-pad) 0;">
+    <div data-reveal style="padding:0 clamp(20px,5vw,72px); margin-bottom:clamp(32px,4vw,44px);">
+      <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.05;">Asesorías, <em>interiorismo</em> y deco styling.</h2>
+    </div>
+    <div class="cp-no-scrollbar" style="overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scroll-padding-left:clamp(20px,5vw,72px);">
+      <div style="display:flex; width:max-content; gap:clamp(20px,3vw,32px); padding:0 clamp(20px,5vw,72px);">
+        ${specialtiesHtml()}
+      </div>
+    </div>
+  </section>
+
   <!-- PROYECTOS -->
   <section data-sec="proyectos" style="position:relative; color:#F4EFE4; background:#626D50;">
     <div style="padding:var(--section-pad) 0;">
@@ -700,6 +752,19 @@ ${mobileMenuHtml()}
     </div>
     <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(4,1fr)'}; gap:clamp(16px,2vw,24px);">
       ${artefactosHtml()}
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section data-sec="instagram" style="padding:var(--section-pad) clamp(20px,5vw,72px);">
+    <div data-reveal style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:32px;">
+      <div>
+        <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h2); line-height:1.05;">En <em>Instagram.</em></h2>
+      </div>
+      <a href="https://instagram.com/casapatt.interiorismo" target="_blank" rel="noopener" style="font-size:14px; font-weight:500;">@casapatt.interiorismo →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(6,1fr)'}; gap:clamp(10px,1.4vw,16px);">
+      ${instagramHtml()}
     </div>
   </section>
 
