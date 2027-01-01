@@ -1160,7 +1160,7 @@ ${projectModalHtml()}`;
         const r = igSec.getBoundingClientRect();
         const total = r.height + window.innerHeight;
         const progress = Math.max(0, Math.min(1, (window.innerHeight - r.top) / total));
-        const shift = Math.round((progress - 0.5) * 64);
+        const shift = Math.round((progress - 0.5) * 80);
         igSec.querySelectorAll('.cp-ig-zigzag').forEach((card, i) => {
           card.style.transform = `translateY(${i % 2 === 0 ? shift : -shift}px)`;
         });
