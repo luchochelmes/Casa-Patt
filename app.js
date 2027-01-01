@@ -441,7 +441,7 @@
     </div>
     <div style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
       <h2 style="margin:0 0 56px; font-family:var(--serif); font-weight:400; font-size:var(--h1); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
-      <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,64px); max-width:720px;">
+      <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,64px);">
         ${SVC.map((s) => `
         <div style="border-top:1px solid rgba(47,56,40,.16); padding-top:clamp(28px,4vw,40px);">
           <h3 style="margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,40px); line-height:1.1;">${esc(s.t)}</h3>
@@ -601,7 +601,7 @@ ${mobileMenuHtml()}
     <div style="margin-bottom:clamp(40px,5vw,64px);">
       <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h1); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
     </div>
-    <div style="max-width:760px;">
+    <div>
       ${servicesListHtml()}
     </div>
   </section>
