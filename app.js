@@ -110,12 +110,12 @@
 
   // TODO: cuando Patricia tenga las fotos/portadas reales de cada reel, reemplazar el fondo de color por esas imágenes.
   const INSTAGRAM = [
-    { caption: 'Proyecto integral', tone: 'arena', url: 'https://www.instagram.com/reel/DZgHw0hxvWB/' },
-    { caption: 'Local comercial', tone: 'profundo', url: 'https://www.instagram.com/reel/DgiaQLGR04r/' },
-    { caption: 'Antes y después', tone: 'arena', url: 'https://www.instagram.com/reel/DeuzZb4xloO/' },
-    { caption: 'Un ambiente transformado', tone: 'salvia', url: 'https://www.instagram.com/reel/DZVhRV5JddV/' },
-    { caption: 'Consulta sin cargo', tone: 'arena', url: 'https://www.instagram.com/reel/DX9-gVdJAI4/' },
-    { caption: 'Diseño desde cero', tone: 'salvia', url: 'https://www.instagram.com/reel/DWZoiRMibQ5/' }
+    { caption: 'Nuevos espacios, nuevos comienzos', tone: 'arena', img: '/images/instagram/01-proyecto-integral.jpg', url: 'https://www.instagram.com/reel/DZgHw0hxvWB/' },
+    { caption: 'Un local para mil ideas', tone: 'profundo', img: '/images/instagram/02-local-comercial.jpg', url: 'https://www.instagram.com/reel/DgiaQLGR04r/' },
+    { caption: 'Color, orden e iluminación', tone: 'arena', img: '/images/instagram/03-antes-despues-cocina.jpg', url: 'https://www.instagram.com/reel/DeuzZb4xloO/' },
+    { caption: 'Un ambiente, antes y después', tone: 'salvia', img: '/images/instagram/04-ambiente-transformado.jpg', url: 'https://www.instagram.com/reel/DZVhRV5JddV/' },
+    { caption: 'Primera consulta sin cargo', tone: 'arena', img: '/images/instagram/05-consulta-sin-cargo.jpg', url: 'https://www.instagram.com/reel/DX9-gVdJAI4/' },
+    { caption: 'Diseñado desde la base', tone: 'salvia', img: '/images/instagram/06-diseno-desde-cero.jpg', url: 'https://www.instagram.com/reel/DWZoiRMibQ5/' }
   ];
 
   // TODO: confirmar con Patricia zona/m² exactos de estos dos proyectos.
@@ -289,13 +289,16 @@
 
   function instagramHtml() {
     return INSTAGRAM.map((p, i) => `
-      <a class="cp-ig-card" data-reveal style="transition-delay:${(i % 4) * .07}s; position:relative; width:clamp(150px,19vw,220px); flex-shrink:0; scroll-snap-align:start; aspect-ratio:3/4.4; border-radius:999px 999px 14px 14px; overflow:hidden; display:block; background:${TONE_BG[p.tone]};" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver reel en Instagram: ${esc(p.caption)}">
-        ${p.tone === 'arena' ? `<div style="position:absolute; inset:0; background-image:repeating-linear-gradient(135deg, rgba(47,56,40,.07) 0 2px, transparent 2px 11px);"></div>` : ''}
-        <div class="cp-ig-overlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
-          <span style="width:52px; height:52px; border-radius:50%; background:rgba(244,239,228,.28); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(244,239,228,.5); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; letter-spacing:.1em; color:${TONE_FG[p.tone]};">PLAY</span>
-        </div>
-        <p style="position:absolute; left:16px; bottom:16px; right:16px; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:${TONE_FG[p.tone]}; opacity:.85;">Reel · ${esc(p.caption)}</p>
-      </a>`).join('');
+      <div class="cp-ig-zigzag" data-ig-i="${i}" style="flex-shrink:0; scroll-snap-align:start;">
+        <a class="cp-ig-card" data-reveal style="transition-delay:${(i % 4) * .07}s; position:relative; width:clamp(150px,19vw,220px); aspect-ratio:3/4.4; border-radius:999px 999px 14px 14px; overflow:hidden; display:block; background:${TONE_BG[p.tone]};" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver reel en Instagram: ${esc(p.caption)}">
+          ${p.img ? `<img src="${p.img}" alt="" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">` : ''}
+          <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,24,16,.75) 0%, rgba(20,24,16,.05) 32%, rgba(20,24,16,0) 55%);"></div>
+          <div class="cp-ig-overlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+            <span style="width:52px; height:52px; border-radius:50%; background:rgba(244,239,228,.28); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(244,239,228,.5); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; letter-spacing:.1em; color:#F4EFE4;">PLAY</span>
+          </div>
+          <p style="position:absolute; left:16px; bottom:16px; right:16px; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#F4EFE4;">Reel · ${esc(p.caption)}</p>
+        </a>
+      </div>`).join('');
   }
 
   function resultadoHtml(p) {
@@ -1150,6 +1153,17 @@ ${projectModalHtml()}`;
         const mp = Math.max(0, Math.min(.999, -r.top / (r.height - window.innerHeight)));
         const ns = Math.min(3, Math.floor(mp * 4));
         if (ns !== step && r.top < window.innerHeight && r.bottom > 0) { step = ns; updateStepsLite(); }
+      }
+      // instagram cards: zigzag parallax while the section scrolls through view
+      const igSec = document.querySelector('[data-sec="instagram"]');
+      if (igSec) {
+        const r = igSec.getBoundingClientRect();
+        const total = r.height + window.innerHeight;
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - r.top) / total));
+        const shift = Math.round((progress - 0.5) * 64);
+        igSec.querySelectorAll('.cp-ig-zigzag').forEach((card, i) => {
+          card.style.transform = `translateY(${i % 2 === 0 ? shift : -shift}px)`;
+        });
       }
       // active section + fab
       const sections = document.querySelectorAll('[data-sec]');
