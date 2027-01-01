@@ -68,6 +68,7 @@
       ] },
     { n: '03', slug: 'deptos-lumiere', t: 'Deptos Lumiere', type: 'Residencial', zona: 'CABA', m2: 75, note: 'Un departamento en altura con un rooftop con vista a la ciudad como gran protagonista, y baños terminados en mármol.', img: '/images/proyectos/deptos-lumiere/01.jpg',
       imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/deptos-lumiere/${String(i + 1).padStart(2, '0')}.jpg`),
+      videos: [{ src: '/videos/proyectos/deptos-lumiere.mp4', poster: '/videos/proyectos/deptos-lumiere.jpg' }],
       encargo: 'Un departamento a estrenar en un edificio de categoría, donde había que definir terminaciones y aprovechar la vista del rooftop compartido.',
       resultado: 'Interiores en mármol y una cocina en blanco y negro que acompañan, sin competir, la vista panorámica del rooftop del edificio.',
       decisiones: [
@@ -92,6 +93,7 @@
       ] },
     { n: '06', slug: 'sum-industrial', t: 'SUM Industrial', type: 'Amenities', zona: 'CABA', m2: 60, note: 'Un salón de usos múltiples de estética industrial, con techo de policarbonato, mesa larga de madera y mucho verde.', img: '/images/proyectos/sum-industrial/01.jpg',
       imgs: Array.from({ length: 8 }, (_, i) => `/images/proyectos/sum-industrial/${String(i + 1).padStart(2, '0')}.jpg`),
+      videos: [{ src: '/videos/proyectos/sum-industrial.mp4', poster: '/videos/proyectos/sum-industrial.jpg' }],
       encargo: 'Un SUM de edificio que debía sentirse luminoso y versátil, para reuniones de consorcio y uso social por igual.',
       resultado: 'Una mesa larga de madera bajo un techo de policarbonato que deja pasar la luz, paredes de hormigón y mucho verde que suaviza la estética industrial.',
       decisiones: [
@@ -164,7 +166,6 @@
   const NEED_OPTIONS = ['Asesoría', 'Proyecto integral', 'Dirección de obra'];
   let activeSection = 'hero';
   let openProject = null;
-  let projectImg = 0;
   let projectScrollTop = 0;
   let openScreen = null;
   let savedScrollY = 0;
@@ -186,7 +187,7 @@
     } else if (path.indexOf('/proyectos/') === 0) {
       const slug = path.slice('/proyectos/'.length);
       const idx = PROJECTS.findIndex(p => p.slug === slug);
-      if (idx >= 0) { openProject = idx; openScreen = 'proyectos'; projectImg = 0; }
+      if (idx >= 0) { openProject = idx; openScreen = 'proyectos'; }
       else { openProject = null; openScreen = null; }
     } else {
       openProject = null; openScreen = null;
@@ -301,27 +302,33 @@
   }
 
   function resultadoHtml(p) {
-    const fallback = p.imgs && p.imgs.length ? p.imgs.slice(-3) : [];
-    const extraAll = (p.recorrido && p.recorrido.length ? p.recorrido : fallback);
-    const extra = extraAll.filter(Boolean).slice(0, 2);
+    const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
+    const [hero, ...rest] = imgs;
+    const videos = p.videos || [];
     return `
     <div style="margin-bottom:clamp(64px,9vw,112px);">
       <h2 style="margin:0 0 20px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,2.6vw,34px);">Resultado</h2>
-      <div style="position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:var(--arena); ${extra.length ? 'margin-bottom:12px;' : ''}">
-        <img src="${p.img}" alt="${esc(p.t)} — resultado" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:var(--arena);">
+          <img src="${hero}" alt="${esc(p.t)} — resultado" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        ${videos.map(v => `
+        <div style="position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:#000;">
+          <video controls preload="none" poster="${v.poster}" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <source src="${v.src}" type="video/mp4">
+          </video>
+        </div>`).join('')}
+        ${rest.length ? `
+        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
+          ${rest.map((src, i) => `<div style="position:relative; aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden; background:var(--arena);"><img src="${src}" alt="${esc(p.t)}, foto ${i + 2} del proyecto" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>`).join('')}
+        </div>` : ''}
       </div>
-      ${extra.length ? `
-      <div style="display:grid; grid-template-columns:repeat(${extra.length},1fr); gap:12px;">
-        ${extra.map((src, i) => `<div style="position:relative; aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden; background:var(--arena);"><img src="${src}" alt="${esc(p.t)}, foto ${i + 1} del resultado" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>`).join('')}
-      </div>` : ''}
     </div>`;
   }
 
   function projectModalHtml() {
     if (openProject === null) return '';
     const p = PROJECTS[openProject];
-    const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
-    const activeImg = imgs[Math.min(projectImg, imgs.length - 1)];
     const nextP = PROJECTS[(openProject + 1) % PROJECTS.length];
     const metaRow = (k, v, last) => `<dt style="padding:12px 0; border-top:1px solid rgba(47,56,40,.16); ${last ? 'border-bottom:1px solid rgba(47,56,40,.16);' : ''} font-size:13px; text-transform:uppercase; letter-spacing:.1em; opacity:.55;">${k}</dt><dd style="margin:0; padding:12px 0; border-top:1px solid rgba(47,56,40,.16); ${last ? 'border-bottom:1px solid rgba(47,56,40,.16);' : ''} text-align:right; font-family:var(--serif); font-size:16px;">${v}</dd>`;
     return `
@@ -332,13 +339,8 @@
     </div>
 
     <div style="position:relative; width:100%; height:${mobile ? '64vh' : '88vh'}; min-height:360px;">
-      <img id="cp-project-hero-img" src="${activeImg}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity .28s var(--ease);">
+      <img src="${p.img}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
     </div>
-
-    ${imgs.length > 1 ? `
-    <div style="display:flex; gap:10px; padding:16px clamp(20px,5vw,72px); overflow-x:auto; border-bottom:1px solid rgba(47,56,40,.12);">
-      ${imgs.map((src, idx) => `<button data-project-img="${idx}" style="flex-shrink:0; width:96px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; cursor:pointer; opacity:${idx === projectImg ? 1 : .55}; outline:${idx === projectImg ? '2px solid #2F3828' : 'none'}; outline-offset:2px; transition:opacity .3s var(--ease);"><img src="${src}" alt="" decoding="async" style="width:100%; height:100%; object-fit:cover;"></button>`).join('')}
-    </div>` : ''}
 
     <div style="max-width:1100px; margin:0 auto; padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
       <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '1fr 220px'}; gap:clamp(24px,4vw,48px); align-items:end; padding-bottom:clamp(40px,6vw,64px); margin-bottom:clamp(48px,7vw,80px); border-bottom:1px solid rgba(47,56,40,.14);">
@@ -1018,31 +1020,9 @@ ${projectModalHtml()}`;
     root.querySelectorAll('[data-project-card]').forEach(card => card.addEventListener('click', () => {
       if (openScreen !== 'proyectos') savedScrollY = window.scrollY;
       openProject = +card.getAttribute('data-project-card');
-      projectImg = 0;
       projectScrollTop = 0;
       render();
       history.pushState({ scrollY: savedScrollY }, '', '/proyectos/' + PROJECTS[openProject].slug);
-    }));
-    root.querySelectorAll('[data-project-img]').forEach(btn => btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const idx = +btn.getAttribute('data-project-img');
-      if (idx === projectImg) return;
-      const p = PROJECTS[openProject];
-      const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
-      const nextSrc = imgs[Math.min(idx, imgs.length - 1)];
-      const hero = document.getElementById('cp-project-hero-img');
-      root.querySelectorAll('[data-project-img]').forEach(b => {
-        const on = +b.getAttribute('data-project-img') === idx;
-        b.style.opacity = on ? '1' : '.55';
-        b.style.outline = on ? '2px solid #2F3828' : 'none';
-      });
-      projectImg = idx;
-      if (!hero || reduce) { if (hero) hero.src = nextSrc; return; }
-      hero.style.opacity = '0';
-      setTimeout(() => {
-        hero.src = nextSrc;
-        hero.style.opacity = '1';
-      }, 220);
     }));
     root.querySelectorAll('[data-close-project]').forEach(el => el.addEventListener('click', () => {
       openProject = null; projectScrollTop = 0;
@@ -1066,7 +1046,6 @@ ${projectModalHtml()}`;
     }
     root.querySelectorAll('[data-next-project]').forEach(btn => btn.addEventListener('click', () => {
       openProject = +btn.getAttribute('data-next-project');
-      projectImg = 0;
       projectScrollTop = 0;
       render();
       history.pushState({ scrollY: savedScrollY }, '', '/proyectos/' + PROJECTS[openProject].slug);
