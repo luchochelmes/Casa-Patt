@@ -110,12 +110,12 @@
 
   // TODO: cuando Patricia tenga las fotos/portadas reales de cada reel, reemplazar el fondo de color por esas imágenes.
   const INSTAGRAM = [
-    { caption: 'Toda gran idea', tone: 'salvia', url: 'https://www.instagram.com/p/Dgc0gNdtFkm/' },
-    { caption: 'Antes y después', tone: 'arena', url: 'https://www.instagram.com/reel/DeuzZb4xloO/' },
-    { caption: 'Local comercial', tone: 'profundo', url: 'https://www.instagram.com/reel/DgiaQLGR04r/' },
     { caption: 'Proyecto integral', tone: 'arena', url: 'https://www.instagram.com/reel/DZgHw0hxvWB/' },
-    { caption: 'Materiales a la vista', tone: 'salvia', url: 'https://www.instagram.com/p/DcOsuuqRXTE/' },
-    { caption: 'Su propia identidad', tone: 'arena', url: 'https://www.instagram.com/p/DcOsJnZRrP6/' }
+    { caption: 'Local comercial', tone: 'profundo', url: 'https://www.instagram.com/reel/DgiaQLGR04r/' },
+    { caption: 'Antes y después', tone: 'arena', url: 'https://www.instagram.com/reel/DeuzZb4xloO/' },
+    { caption: 'Un ambiente transformado', tone: 'salvia', url: 'https://www.instagram.com/reel/DZVhRV5JddV/' },
+    { caption: 'Consulta sin cargo', tone: 'arena', url: 'https://www.instagram.com/reel/DX9-gVdJAI4/' },
+    { caption: 'Diseño desde cero', tone: 'salvia', url: 'https://www.instagram.com/reel/DWZoiRMibQ5/' }
   ];
 
   // TODO: confirmar con Patricia zona/m² exactos de estos dos proyectos.
