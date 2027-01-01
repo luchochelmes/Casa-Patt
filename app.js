@@ -320,7 +320,7 @@
         </div>`).join('')}
         ${rest.length ? `
         <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
-          ${rest.map((src, i) => `<div style="position:relative; aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden; background:var(--arena);"><img src="${src}" alt="${esc(p.t)}, foto ${i + 2} del proyecto" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>`).join('')}
+          ${rest.map((src, i) => `<div style="position:relative; aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden; background:var(--arena);"><img src="${src}" alt="${esc(p.t)}, foto ${i + 2} del proyecto" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:contain;"></div>`).join('')}
         </div>` : ''}
       </div>
     </div>`;
