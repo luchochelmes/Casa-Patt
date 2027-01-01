@@ -300,29 +300,20 @@
       </a>`).join('');
   }
 
-  function recorridoHtml(p) {
+  function resultadoHtml(p) {
     const fallback = p.imgs && p.imgs.length ? p.imgs.slice(-3) : [];
-    const imgs = (p.recorrido && p.recorrido.length ? p.recorrido : fallback);
-    const frame = (src, i) => src
-      ? `<img src="${src}" alt="${esc(p.t)}, foto ${i + 1} del recorrido" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">`
-      : `<span style="font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(47,56,40,.5); padding:0 20px; text-align:center;">Foto ${i + 1} del recorrido</span>`;
-    if (reduce) {
-      return `
-      <div style="margin-bottom:clamp(56px,8vw,96px);">
-        <p style="margin:0 0 18px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">Recorrido</p>
-        <div class="cp-no-scrollbar" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;">
-          ${imgs.map((src, i) => `<div style="flex-shrink:0; width:min(70%,320px); aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden; scroll-snap-align:start; background:var(--arena); display:flex; align-items:center; justify-content:center;">${frame(src, i)}</div>`).join('')}
-        </div>
-      </div>`;
-    }
+    const extraAll = (p.recorrido && p.recorrido.length ? p.recorrido : fallback);
+    const extra = extraAll.filter(Boolean).slice(0, 2);
     return `
-    <div id="cp-recorrido-wrap" style="position:relative; height:250vh; margin-bottom:clamp(56px,8vw,96px);">
-      <div style="position:sticky; top:84px; max-width:420px; margin:0 auto; aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden; background:var(--arena);">
-        <p style="position:absolute; left:16px; top:16px; z-index:1; padding:6px 12px; border-radius:999px; background:rgba(244,239,228,.88); font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;">Recorrido</p>
-        <div id="cp-recorrido-strip" style="position:absolute; inset:0; width:300%; display:flex;">
-          ${imgs.map((src, i) => `<div style="width:${100 / 3}%; height:100%; flex-shrink:0; display:flex; align-items:center; justify-content:center;">${frame(src, i)}</div>`).join('')}
-        </div>
+    <div style="margin-bottom:clamp(64px,9vw,112px);">
+      <h2 style="margin:0 0 20px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,2.6vw,34px);">Resultado</h2>
+      <div style="position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:var(--arena); ${extra.length ? 'margin-bottom:12px;' : ''}">
+        <img src="${p.img}" alt="${esc(p.t)} — resultado" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;">
       </div>
+      ${extra.length ? `
+      <div style="display:grid; grid-template-columns:repeat(${extra.length},1fr); gap:12px;">
+        ${extra.map((src, i) => `<div style="position:relative; aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden; background:var(--arena);"><img src="${src}" alt="${esc(p.t)}, foto ${i + 1} del resultado" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>`).join('')}
+      </div>` : ''}
     </div>`;
   }
 
@@ -331,12 +322,8 @@
     const p = PROJECTS[openProject];
     const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
     const activeImg = imgs[Math.min(projectImg, imgs.length - 1)];
-    const META = [
-      ['Zona', esc(p.zona)],
-      ['Superficie', p.m2 + ' m²'],
-      ['Tipo', esc(p.type)],
-      ['Estado', 'Terminado']
-    ];
+    const nextP = PROJECTS[(openProject + 1) % PROJECTS.length];
+    const metaRow = (k, v, last) => `<dt style="padding:12px 0; border-top:1px solid rgba(47,56,40,.16); ${last ? 'border-bottom:1px solid rgba(47,56,40,.16);' : ''} font-size:13px; text-transform:uppercase; letter-spacing:.1em; opacity:.55;">${k}</dt><dd style="margin:0; padding:12px 0; border-top:1px solid rgba(47,56,40,.16); ${last ? 'border-bottom:1px solid rgba(47,56,40,.16);' : ''} text-align:right; font-family:var(--serif); font-size:16px;">${v}</dd>`;
     return `
   <div id="cp-project-screen" style="position:fixed; inset:0; z-index:95; background:var(--arena); color:#2F3828; overflow-y:auto;">
     <div style="position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px clamp(20px,5vw,72px); background:rgba(228,217,197,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(47,56,40,.12);">
@@ -344,13 +331,8 @@
       <span style="font-family:var(--serif); font-size:18px;">Casa <em>Patt</em></span>
     </div>
 
-    <div style="position:relative; width:100%; aspect-ratio:${mobile ? '4/5' : '21/9'}; max-height:78vh;">
+    <div style="position:relative; width:100%; height:${mobile ? '64vh' : '88vh'}; min-height:360px;">
       <img id="cp-project-hero-img" src="${activeImg}" alt="${esc(p.t)}" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity .28s var(--ease);">
-      <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(47,56,40,.72) 0%, rgba(47,56,40,.1) 45%, rgba(47,56,40,0) 70%);"></div>
-      <div style="position:absolute; left:0; right:0; bottom:0; padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px); color:#F4EFE4;">
-        <p style="margin:0 0 14px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.85;">Proyecto ${p.n} · ${esc(p.type)}</p>
-        <h1 style="margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(40px,7.5vw,108px); line-height:.95; letter-spacing:-.02em;">${esc(p.t)}</h1>
-      </div>
     </div>
 
     ${imgs.length > 1 ? `
@@ -358,35 +340,49 @@
       ${imgs.map((src, idx) => `<button data-project-img="${idx}" style="flex-shrink:0; width:96px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; cursor:pointer; opacity:${idx === projectImg ? 1 : .55}; outline:${idx === projectImg ? '2px solid #2F3828' : 'none'}; outline-offset:2px; transition:opacity .3s var(--ease);"><img src="${src}" alt="" decoding="async" style="width:100%; height:100%; object-fit:cover;"></button>`).join('')}
     </div>` : ''}
 
-    <div style="max-width:1040px; margin:0 auto; padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
-      <div style="display:grid; grid-template-columns:${mobile ? 'repeat(2,1fr)' : 'repeat(4,1fr)'}; gap:24px; padding-bottom:clamp(40px,6vw,64px); margin-bottom:clamp(40px,6vw,64px); border-bottom:1px solid rgba(47,56,40,.14);">
-        ${META.map(([k, v]) => `<div><p style="margin:0 0 8px; font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; opacity:.5;">${k}</p><p style="margin:0; font-family:var(--serif); font-size:20px;">${v}</p></div>`).join('')}
+    <div style="max-width:1100px; margin:0 auto; padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
+      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '1fr 220px'}; gap:clamp(24px,4vw,48px); align-items:end; padding-bottom:clamp(40px,6vw,64px); margin-bottom:clamp(48px,7vw,80px); border-bottom:1px solid rgba(47,56,40,.14);">
+        <div>
+          <p style="margin:0 0 14px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.55;">${esc(p.type)}</p>
+          <h1 style="margin:0 0 18px; font-family:var(--serif); font-weight:400; font-size:clamp(40px,6vw,88px); line-height:.98; letter-spacing:-.02em;">${esc(p.t)}</h1>
+          <p style="margin:0; max-width:56ch; font-size:clamp(17px,1.6vw,20px); line-height:1.55; opacity:.8;">${esc(p.note)}</p>
+        </div>
+        <dl style="margin:0; display:grid; grid-template-columns:auto 1fr; column-gap:20px;">
+          ${metaRow('Zona', esc(p.zona))}
+          ${metaRow('Superficie', p.m2 + ' m²')}
+          ${metaRow('Tipo', esc(p.type))}
+          ${metaRow('Estado', 'Terminado', true)}
+        </dl>
       </div>
 
-      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(48px,7vw,80px);">
-        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">01 — El encargo</p>
-        <p style="margin:0; max-width:62ch; font-size:clamp(19px,2vw,24px); font-family:var(--serif); line-height:1.5;">${esc(p.encargo || p.note)}</p>
-      </div>
+      ${p.encargo ? `
+      <details style="margin-bottom:clamp(48px,7vw,80px);">
+        <summary style="cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid rgba(47,56,40,.14); font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.55;">Memoria descriptiva <span aria-hidden="true">＋</span></summary>
+        <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '1fr 1fr'}; gap:clamp(24px,4vw,48px); padding-top:clamp(24px,4vw,40px);">
+          <div>
+            <h2 style="margin:0 0 14px; font-family:var(--serif); font-weight:400; font-size:clamp(20px,2vw,26px);">El encargo</h2>
+            <p style="margin:0; font-size:16px; line-height:1.65; opacity:.85;">${esc(p.encargo)}</p>
+          </div>
+          ${p.resultado ? `
+          <div>
+            <h2 style="margin:0 0 14px; font-family:var(--serif); font-weight:400; font-size:clamp(20px,2vw,26px);">La propuesta</h2>
+            <p style="margin:0; font-size:16px; line-height:1.65; opacity:.85;">${esc(p.resultado)}</p>
+          </div>` : ''}
+        </div>
+      </details>` : ''}
 
       ${p.decisiones && p.decisiones.length ? `
-      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(48px,7vw,80px);">
-        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">02 — La propuesta</p>
-        <div style="display:flex; flex-direction:column; gap:28px;">
-          ${p.decisiones.map(d => `
-          <div>
-            <h3 style="margin:0 0 8px; font-family:var(--serif); font-weight:400; font-size:clamp(20px,2.2vw,26px);">${esc(d.t)}</h3>
-            <p style="margin:0; max-width:60ch; font-size:16px; line-height:1.65; opacity:.85;">${esc(d.why)}</p>
-          </div>`).join('')}
-        </div>
+      <div style="margin-bottom:clamp(56px,8vw,96px);">
+        <h2 style="margin:0 0 8px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,2.6vw,34px);">Decisiones</h2>
+        ${p.decisiones.map(d => `<p style="margin:0; max-width:70ch; font-size:18px; line-height:1.6; padding:20px 0; border-top:1px solid rgba(47,56,40,.14);"><strong style="font-weight:600;">${esc(d.t)}:</strong> ${esc(d.why)}</p>`).join('')}
       </div>` : ''}
 
-      ${p.resultado ? `
-      <div style="display:grid; grid-template-columns:${mobile ? '1fr' : '200px 1fr'}; gap:clamp(16px,3vw,40px); margin-bottom:clamp(56px,8vw,96px);">
-        <p style="margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.5;">03 — Resultado</p>
-        <p style="margin:0; max-width:62ch; font-size:clamp(19px,2vw,24px); font-family:var(--serif); line-height:1.5;">${esc(p.resultado)}</p>
-      </div>` : ''}
+      ${resultadoHtml(p)}
 
-      ${recorridoHtml(p)}
+      <button data-next-project="${(openProject + 1) % PROJECTS.length}" style="cursor:pointer; width:100%; text-align:left; background:none; display:flex; flex-direction:column; gap:14px; padding:clamp(28px,4vw,40px) 0; border-top:1px solid rgba(47,56,40,.18); border-bottom:1px solid rgba(47,56,40,.18); margin-bottom:clamp(56px,8vw,96px);">
+        <span style="font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; opacity:.55;">Siguiente proyecto</span>
+        <span style="display:flex; align-items:baseline; gap:20px; font-family:var(--serif); font-size:clamp(32px,5.5vw,72px); line-height:1; letter-spacing:-.02em;">${esc(nextP.t)} <span aria-hidden="true" style="font-size:.55em;">→</span></span>
+      </button>
 
       <a href="${wa('Hola Patricia, vi el proyecto ' + p.t + ' y quiero algo así para mi espacio.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero un proyecto así <span aria-hidden="true">→</span></a>
     </div>
@@ -1067,8 +1063,14 @@ ${projectModalHtml()}`;
     if (projectScreenEl) {
       projectScreenEl.scrollTop = projectScrollTop;
       projectScreenEl.addEventListener('scroll', () => { projectScrollTop = projectScreenEl.scrollTop; });
-      setupRecorrido(projectScreenEl);
     }
+    root.querySelectorAll('[data-next-project]').forEach(btn => btn.addEventListener('click', () => {
+      openProject = +btn.getAttribute('data-next-project');
+      projectImg = 0;
+      projectScrollTop = 0;
+      render();
+      history.pushState({ scrollY: savedScrollY }, '', '/proyectos/' + PROJECTS[openProject].slug);
+    }));
 
     const screenEl = document.getElementById('cp-screen-servicios') || document.getElementById('cp-screen-proyectos');
     if (screenEl) {
@@ -1095,22 +1097,6 @@ ${projectModalHtml()}`;
     }
 
     setupReveal();
-  }
-
-  /* ===== recorrido: scroll-driven horizontal pan (skipped under prefers-reduced-motion) ===== */
-  function setupRecorrido(scrollEl) {
-    if (reduce) return;
-    const wrap = document.getElementById('cp-recorrido-wrap');
-    const strip = document.getElementById('cp-recorrido-strip');
-    if (!wrap || !strip) return;
-    const update = () => {
-      const r = wrap.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      const progress = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
-      strip.style.transform = `translateX(-${progress * (2 / 3) * 100}%)`;
-    };
-    scrollEl.addEventListener('scroll', update, { passive: true });
-    update();
   }
 
   /* ===== before/after drag + autoplay ===== */
