@@ -35,17 +35,17 @@
   const TONE_FG = { arena: '#2F3828', salvia: '#F4EFE4', profundo: '#F4EFE4', crema: '#2F3828' };
 
   const SVC = [
-    { t: 'Diseño integral', photo: 'proyecto integral terminado', img: '/images/servicios/diseno-integral.jpg', d: 'Del plano a la última lámpara. Diseñamos y coordinamos la obra completa para que tengas una casa resuelta de punta a punta.' },
-    { t: 'Asesoramiento presencial y virtual', photo: 'videollamada de asesoría', img: '/images/servicios/asesoramiento-presencial.jpg', d: 'Una mirada experta para lo que ya tenés: paleta, mobiliario, iluminación y objetos, en persona o por videollamada.' },
-    { t: 'Planos y renders 2D y 3D', photo: 'render 3D', img: '/images/servicios/planos-y-renders.png', d: 'Planos técnicos y renders fotorrealistas para que veas el espacio terminado antes de invertir un peso en obra.' },
-    { t: 'Dirección de obra', photo: 'obra en construcción', img: '/images/servicios/direccion-de-obra.jpeg', d: 'Coordinamos gremios, proveedores y tiempos para que la obra avance sin que tengas que estar encima todos los días.' }
+    { t: 'Diseño integral', d: 'Del plano a la última lámpara. Diseñamos y coordinamos la obra completa para que tengas una casa resuelta de punta a punta.' },
+    { t: 'Asesoramiento presencial y virtual', d: 'Una mirada experta para lo que ya tenés: paleta, mobiliario, iluminación y objetos, en persona o por videollamada.' },
+    { t: 'Planos y renders 2D y 3D', d: 'Planos técnicos y renders fotorrealistas para que veas el espacio terminado antes de invertir un peso en obra.' },
+    { t: 'Dirección de obra', d: 'Coordinamos gremios, proveedores y tiempos para que la obra avance sin que tengas que estar encima todos los días.' }
   ];
 
   // TODO: confirmar con Patricia el texto y las fotos finales de estas 3 modalidades.
   const SPECIALTIES = [
-    { t: 'Asesorías', img: '/images/servicios/asesoramiento-presencial.jpg', d: 'Una sesión puntual para resolver dudas concretas: paleta, mobiliario, distribución o iluminación.' },
-    { t: 'Interiorismo', img: '/images/servicios/diseno-de-arte.jpg', d: 'El proyecto completo de un espacio, de la idea al último detalle, con una propuesta que se sostiene en el tiempo.' },
-    { t: 'Deco Styling', img: '/images/servicios/diseno-por-ambiente.jpg', d: 'El último diez por ciento que transforma un espacio ya resuelto: objetos, textiles y la puesta en escena final.' }
+    { t: 'Asesorías', d: 'Una sesión puntual para resolver dudas concretas: paleta, mobiliario, distribución o iluminación.' },
+    { t: 'Interiorismo', d: 'El proyecto completo de un espacio, de la idea al último detalle, con una propuesta que se sostiene en el tiempo.' },
+    { t: 'Deco Styling', d: 'El último diez por ciento que transforma un espacio ya resuelto: objetos, textiles y la puesta en escena final.' }
   ];
 
   // TODO: Patricia va a confirmar zona exacta, m² y bajada de texto real de cada proyecto — por ahora son estimaciones a partir de las fotos.
@@ -238,9 +238,6 @@
     </div>`;
   }
 
-  function servicesImgsHtml() {
-    return SVC.map((v, i) => `<img src="${v.img}" alt="Foto de ${esc(v.photo)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:${svcHome === i ? 1 : 0}; transform:scale(${svcHome === i ? 1 : 1.06}); transition:opacity .9s var(--ease), transform 1.4s var(--ease);">`).join('');
-  }
   function servicesListHtml() {
     return SVC.map((v, i) => `
       <div class="cp-svc-row" style="border-top:1px solid rgba(47,56,40,.16);">
@@ -444,17 +441,12 @@
     </div>
     <div style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,72px) clamp(72px,10vw,120px);">
       <h2 style="margin:0 0 56px; font-family:var(--serif); font-weight:400; font-size:var(--h1); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
-      <div style="display:flex; flex-direction:column; gap:clamp(56px,7vw,96px);">
-        ${SVC.map((s, i) => `
-        <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'minmax(280px,420px) 1fr'}; gap:clamp(28px,4vw,56px); align-items:center; ${i % 2 === 1 && !mobile ? 'direction:rtl;' : ''}">
-          <div style="${i % 2 === 1 && !mobile ? 'direction:ltr;' : ''} position:relative; width:100%; aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden;">
-            <img src="${s.img}" alt="${esc(s.photo)}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="${i % 2 === 1 && !mobile ? 'direction:ltr;' : ''}">
-            <h3 style="margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,40px); line-height:1.1;">${esc(s.t)}</h3>
-            <p style="margin:0 0 24px; max-width:48ch; font-size:16px; line-height:1.65; opacity:.85;">${esc(s.d)}</p>
-            <a href="${wa('Hola Patricia, vi el servicio de ' + s.t + ' y quiero saber más.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero saber más <span aria-hidden="true">→</span></a>
-          </div>
+      <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,64px); max-width:720px;">
+        ${SVC.map((s) => `
+        <div style="border-top:1px solid rgba(47,56,40,.16); padding-top:clamp(28px,4vw,40px);">
+          <h3 style="margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,40px); line-height:1.1;">${esc(s.t)}</h3>
+          <p style="margin:0 0 24px; max-width:48ch; font-size:16px; line-height:1.65; opacity:.85;">${esc(s.d)}</p>
+          <a href="${wa('Hola Patricia, vi el servicio de ' + s.t + ' y quiero saber más.')}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#2F3828; color:#F4EFE4; font-size:14px; font-weight:500;">Quiero saber más <span aria-hidden="true">→</span></a>
         </div>`).join('')}
       </div>
     </div>
@@ -609,12 +601,8 @@ ${mobileMenuHtml()}
     <div style="margin-bottom:clamp(40px,5vw,64px);">
       <h2 style="margin:0; font-family:var(--serif); font-weight:400; font-size:var(--h1); line-height:.95; letter-spacing:-.02em;">Lo que <em>hacemos</em></h2>
     </div>
-    <div style="display:grid; grid-template-columns:${mobile ? '1fr' : 'minmax(0,1fr) minmax(280px,380px)'}; gap:clamp(40px,6vw,96px); align-items:start;">
-      ${mobile ? `<div id="cp-svc-imgs" style="position:relative; width:100%; aspect-ratio:4/5; max-height:50vh; border-radius:var(--radius); overflow:hidden; order:-1; margin-bottom:8px;">${servicesImgsHtml()}</div>` : ''}
-      <div>
-        ${servicesListHtml()}
-      </div>
-      ${mobile ? '' : `<div id="cp-svc-imgs" style="position:sticky; top:clamp(96px,12vh,160px); width:100%; aspect-ratio:3/4; max-height:480px; border-radius:var(--radius); overflow:hidden;">${servicesImgsHtml()}</div>`}
+    <div style="max-width:760px;">
+      ${servicesListHtml()}
     </div>
   </section>
 
